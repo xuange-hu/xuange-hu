@@ -41,6 +41,8 @@ vibe, because a scanner you cannot verify is a scanner you will switch off.
 
 | [**sudolint**](https://github.com/xuange-hu/sudolint) | sudoers 安全审计 · **41 规则 · 三遍扫描（行 / 别名 / last-match-wins） · 零依赖** · SARIF + MCP | sudoers 不是声明式白名单：`NOPASSWD: PAGER_CMDS` 看着无害，直到别名里装着 `less`（能起 root shell）；`NOPASSWD: a, b` 标签级联到后面所有命令；同用户同主机的后一行规范静默覆盖前一行。这里展开每个 Cmnd_Alias 按展开体分类、计算每条命令实际生效的标签、再比对行与行的覆盖关系，`sudolint demo` 现场跑出 41/41 规则覆盖 |
 
+| [**sshdguard**](https://github.com/xuange-hu/sshdguard) | sshd_config 安全审计 · **45 规则 · 三遍扫描（行 / 组合 / Match 作用域） · 零依赖** · SARIF + MCP | sshd 与 sudoers 相反：**首个值生效**，追加在文件末尾的加固行是死文本（SHD019）；Match 块会悄悄削弱主作用域的加固（SHD071/072）；未知关键字让 `sshd -t` 直接失败、重启即掉线（SHD018）。45 条规则带证据字节偏移，`sshdguard demo` 45/45 覆盖 |
+
 ## Cloud identity security
 
 | Repo | What it is | Why it exists |
@@ -107,4 +109,4 @@ vibe, because a scanner you cannot verify is a scanner you will switch off.
 - 方向：汽车安全 CTF（UDS/CAN/V2X/ECU 固件）、AI agent 安全、供应链安全、Android 移动端
 - 装备：Kali + 水星 MW150US V4.0（RTL8188CUS，可监听抓包、不支持注入）
 
-<sub>最后更新：2026-11-13 · 30 repositories</sub>
+<sub>最后更新：2026-11-15 · 32 repositories</sub>
