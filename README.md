@@ -32,6 +32,7 @@ vibe, because a scanner you cannot verify is a scanner you will switch off.
 | [**secretsweep**](https://github.com/xuange-hu/secretsweep) | 凭据泄露扫描 · **86 规则 · 占位符分级 · 基线门禁 · GitHub Action** | gitleaks 30k★ / trufflehog 28k★ 都是 Go，Python 侧 detect-secrets 带依赖；示例密钥不等于真泄露；Action 一行接入、不装任何依赖 |
 | [**tfguard**](https://github.com/xuange-hu/tfguard) | Terraform / OpenTofu 审计 · **40 规则 · 自写 HCL2 解析器 · 凭据溯源 · 跨块关系** | tfsec 7k★ / terrascan 5.2k★ 是 Go，checkov 9.1k★ 是 Python 但带一车依赖；零依赖赛道空着。`password = var.db_password` 的密钥其实在变量那一行 |
 | [**cronlint**](https://github.com/xuange-hu/cronlint) | crontab 安全审计 · **35 规则 · 三遍扫描 · 逐行形状判定** · 零依赖 · SARIF + MCP | crontab 配错不报错，只在错误的时间（或以错误的用户）跑：六字段有三种读法（cronie 前置秒 / Quartz 尾部年 / `/etc/crontab` user 列），DOM+DOW 同时限制是「或」不是「与」，`--password=` 在 `ps` 里全程可见。每条 finding 带字节偏移，`cronlint demo` 一次跑出 35/35 规则覆盖 |
+| [**hookvet**](https://github.com/xuange-hu/hookvet) | git hooks 安全审计 · **22 规则 · 三遍扫描（脚本行 / hook 配置 / 文件间缝隙）** · 零依赖 · SARIF + MCP | git hook 是信任等级最高的代码：每次提交都跑、带着开发者自己的凭据、先于任何 review。gitleaks 找的是泄露的值，没人看 hook 代码本身——`.git/hooks` 里跑着一个没有任何 diff 审查过的副本、`rev: main` 随分支漂移、`core.hooksPath` 悄悄换掉所有 hook。每条 finding 带字节偏移，`hookvet demo` 一次跑出 22/22 规则覆盖 |
 
 ## Linux host security
 
@@ -109,4 +110,4 @@ vibe, because a scanner you cannot verify is a scanner you will switch off.
 - 方向：汽车安全 CTF（UDS/CAN/V2X/ECU 固件）、AI agent 安全、供应链安全、Android 移动端
 - 装备：Kali + 水星 MW150US V4.0（RTL8188CUS，可监听抓包、不支持注入）
 
-<sub>最后更新：2026-11-15 · 32 repositories</sub>
+<sub>最后更新：2026-11-16 · 33 repositories</sub>
