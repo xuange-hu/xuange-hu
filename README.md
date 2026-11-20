@@ -47,6 +47,8 @@ vibe, because a scanner you cannot verify is a scanner you will switch off.
 | [**firelint**](https://github.com/xuange-hu/firelint) | 防火墙规则审计（iptables / nftables / ufw） · **20 规则 · 三遍扫描（规则行 / 链默认值 / 文件与协议族关系） · 零依赖** · SARIF + MCP | 防火墙的问题从来不在单条规则，而在规则之间：INPUT 默认策略 ACCEPT 等于没防火墙；无条件 `-j DROP` 之下的规则永远匹配不到；nftables 挂了 hook 却没写 policy 的链**默认 ACCEPT**；IPv4 锁死了、IPv6 一条规则都没有。三种方言（`iptables-save` / `nft list ruleset` / `ufw status verbose`）归一成同一个规则模型再推理，解析不了的行变成 FWL109 结论而不是被静默跳过，`firelint demo` 内嵌语料 20/20 规则全命中（42 findings） |
 | [**sysctlvet**](https://github.com/xuange-hu/sysctlvet) | 内核参数（sysctl）审计 · **31 规则 · 优先级引擎 · 零依赖** · SARIF + MCP | 加固最常见的死法是被后面的文件悄悄改回去：`/usr/lib/sysctl.d` 设了 `randomize_va_space = 2`，`/etc/sysctl.conf` 又设回 0——`sysctl --system` 静默应用、最后一个获胜，只看单个文件的审计照样报安全。sysctlvet 先还原真实加载顺序（usr/lib → usr/local/lib → run → etc/sysctl.d → /etc/sysctl.conf，同目录按文件名排序），**只评判生效值**：SYS301「加固被静默回退」是核心结论，另有 KASLR 击破三件套、core_pattern+SUID 转储链、`net/ipv4/` 与 `net.ipv4.` 同 key 异写（SYS303）；`sysctlvet effective KEY` 直接回答「哪一行赢了、谁死了」 |
 
+| [**nginxvet**](https://github.com/xuange-hu/nginxvet) | nginx 配置安全审计 · **37 规则 · 三遍扫描（指令 / server-location 关系 / include 跨文件） · 零依赖** · SARIF + MCP · gixy(8.6k★) 的开源替代 | nginx 的安全头最容易死在一个地方：`add_header` **从不继承**——location 里只要出现任何一条 `add_header`，server 级设的 HSTS/CSP/X-Frame-Options 在该 location 全部失效。这是安全头缺失的头号原因，而单遍指令扫描（gixy）根本看不见。nginxvet 先展开 include、再算每个 location 的有效配置，`nginxvet effective <host>` 回答「这个 location 最终还剩哪些安全头」；NGV201 专抓这个陷阱，另有 server_tokens 回退、TLS 指令与 listen 不匹配等跨文件结论 |
+
 ## Cloud identity security
 
 | Repo | What it is | Why it exists |
@@ -96,6 +98,7 @@ vibe, because a scanner you cannot verify is a scanner you will switch off.
 | [**NexusAgent**](https://github.com/xuange-hu/NexusAgent) | 轻量 agent 框架：memory tools + 可插拔 LLM 适配 |
 | [**vibe-debt**](https://github.com/xuange-hu/vibe-debt) | AI 代码债评分 CLI |
 | [**bilibili-video-crawler**](https://github.com/xuange-hu/bilibili-video-crawler) | B 站爬虫（WBI 签名 + 限速重试） |
+| [**devdeck**](https://github.com/xuange-hu/devdeck) | 开发端口监管控制台：Web UI + CLI，实时看清端口被谁占用并一键释放（Node/TS，零运行时依赖） |
 
 ---
 
@@ -113,4 +116,4 @@ vibe, because a scanner you cannot verify is a scanner you will switch off.
 - 方向：汽车安全 CTF（UDS/CAN/V2X/ECU 固件）、AI agent 安全、供应链安全、Android 移动端
 - 装备：Kali + 水星 MW150US V4.0（RTL8188CUS，可监听抓包、不支持注入）
 
-<sub>最后更新：2026-11-18 · 35 repositories</sub>
+<sub>最后更新：2026-11-20 · 37 repositories</sub>
