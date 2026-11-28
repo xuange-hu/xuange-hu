@@ -48,6 +48,7 @@ vibe, because a scanner you cannot verify is a scanner you will switch off.
 | [**sysctlvet**](https://github.com/xuange-hu/sysctlvet) | 内核参数（sysctl）审计 · **31 规则 · 优先级引擎 · 零依赖** · SARIF + MCP | 加固最常见的死法是被后面的文件悄悄改回去：`/usr/lib/sysctl.d` 设了 `randomize_va_space = 2`，`/etc/sysctl.conf` 又设回 0——`sysctl --system` 静默应用、最后一个获胜，只看单个文件的审计照样报安全。sysctlvet 先还原真实加载顺序（usr/lib → usr/local/lib → run → etc/sysctl.d → /etc/sysctl.conf，同目录按文件名排序），**只评判生效值**：SYS301「加固被静默回退」是核心结论，另有 KASLR 击破三件套、core_pattern+SUID 转储链、`net/ipv4/` 与 `net.ipv4.` 同 key 异写（SYS303）；`sysctlvet effective KEY` 直接回答「哪一行赢了、谁死了」 |
 
 | [**nginxvet**](https://github.com/xuange-hu/nginxvet) | nginx 配置安全审计 · **37 规则 · 三遍扫描（指令 / server-location 关系 / include 跨文件） · 零依赖** · SARIF + MCP · gixy(8.6k★) 的开源替代 | nginx 的安全头最容易死在一个地方：`add_header` **从不继承**——location 里只要出现任何一条 `add_header`，server 级设的 HSTS/CSP/X-Frame-Options 在该 location 全部失效。这是安全头缺失的头号原因，而单遍指令扫描（gixy）根本看不见。nginxvet 先展开 include、再算每个 location 的有效配置，`nginxvet effective <host>` 回答「这个 location 最终还剩哪些安全头」；NGV201 专抓这个陷阱，另有 server_tokens 回退、TLS 指令与 listen 不匹配等跨文件结论 |
+| [**redisvet**](https://github.com/xuange-hu/redisvet) | Redis 配置审计 · **26 规则 · 三遍扫描（单指令 / 整体组合 / last-wins + include 图） · 零依赖** · SARIF + MCP | Redis 和 sshd 相反：**最后一次出现的指令才生效**。顶部的 `protected-mode yes` 会被 20 行后的 `no` 静默回退，而所有逐行检查器都判它干净。redisvet 展开 include 图后只评生效值：RVS101「未授权网络暴露」（protected-mode 关 + 通配 bind + 无密码）是旗舰结论，RVS301「加固被后行静默回退」专抓 last-wins 陷阱；`redisvet_effective` MCP 工具直接回答「这一行到底赢没赢」 |
 
 ## Cloud identity security
 
@@ -116,4 +117,4 @@ vibe, because a scanner you cannot verify is a scanner you will switch off.
 - 方向：汽车安全 CTF（UDS/CAN/V2X/ECU 固件）、AI agent 安全、供应链安全、Android 移动端
 - 装备：Kali + 水星 MW150US V4.0（RTL8188CUS，可监听抓包、不支持注入）
 
-<sub>最后更新：2026-11-20 · 37 repositories</sub>
+<sub>最后更新：2026-11-28 · 38 repositories</sub>
