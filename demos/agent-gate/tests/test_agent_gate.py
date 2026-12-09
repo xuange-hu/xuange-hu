@@ -1,0 +1,105 @@
+"""agent-gate 的本地回归：只测聚合逻辑，不重复测四个上游工具。"""
+from __future__ import annotations
+
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import agent_gate  # noqa: E402
+
+
+def test_normalize_skillvet():
+    rows = agent_gate.normalize("skillvet", {"findings": [{
+        "rule_id": "SKV009", "severity": "critical", "file": "a\\SKILL.md",
+        "line": 12, "snippet": "ignore previous instructions", "why": "override",
+    }]})
+    assert rows == [{
+        "source": "skillvet", "rule": "SKV009", "severity": "critical",
+        "file": "a/SKILL.md", "line": 12, "evidence": "ignore previous instructions",
+        "message": "override",
+    }]
+
+
+def test_normalize_civet_uses_path_and_detail():
+    row = agent_gate.normalize("civet", {"findings": [{
+        "ruleId": "CIV201", "severity": "critical", "path": ".github/workflows/ci.yml",
+        "line": 8, "snippet": "checkout", "detail": "pwn request",
+    }]})[0]
+    assert (row["file"], row["line"], row["message"]) == (
+        ".github/workflows/ci.yml", 8, "pwn request")
+
+
+def test_normalize_agent_scan_uses_message():
+    row = agent_gate.normalize("agent-scan", {"findings": [{
+        "ruleId": "AS-P001", "severity": "high", "file": "AGENTS.md",
+        "line": 9, "snippet": "text", "message": "instruction override",
+    }]})[0]
+    assert row["message"] == "instruction override" and row["rule"] == "AS-P001"
+
+
+def test_normalize_mcplock_subject_is_locator():
+    row = agent_gate.normalize("mcplock", {"findings": [{
+        "rule": "MCP-CAP-PROCESS-EXEC", "severity": "critical",
+        "subject": "tools/run_command", "evidence": "desc", "message": "exec",
+    }]}, "mcplock.json")[0]
+    assert row["file"] == "mcplock.json#tools/run_command"
+    assert row["line"] == 0 and row["evidence"] == "desc"
+
+
+def test_corroboration_marks_both_sides_only_at_same_location():
+    rows = [
+        {"source": "skillvet", "file": "SKILL.md", "line": 12},
+        {"source": "agent-scan", "file": "SKILL.md", "line": 12},
+        {"source": "civet", "file": "SKILL.md", "line": 13},
+    ]
+    out = agent_gate.corroborate(rows)
+    assert out[0]["corroborated_by"] == ["agent-scan"]
+    assert out[1]["corroborated_by"] == ["skillvet"]
+    assert out[2]["corroborated_by"] == []
+
+
+def test_sort_and_max_severity():
+    rows = [
+        {"severity": "low", "file": "b", "line": 1, "rule": "R2"},
+        {"severity": "critical", "file": "a", "line": 2, "rule": "R1"},
+    ]
+    assert agent_gate.sort_findings(rows)[0]["rule"] == "R1"
+    assert agent_gate.max_severity(rows) == "critical"
+    assert agent_gate.max_severity([]) == "none"
+
+
+def test_gate_thresholds():
+    rows = [{"severity": "medium"}, {"severity": "critical"}]
+    assert agent_gate.gate_reached(rows, "none") is False
+    assert agent_gate.gate_reached(rows, "high") is True
+    assert agent_gate.gate_reached([{"severity": "low"}], "high") is False
+
+
+def test_render_reports_uncovered_and_suppressed(monkeypatch):
+    report = {
+        "target": "/tmp/x", "coverage": [
+            {"source": "skillvet", "status": "ok", "findings": 1},
+            {"source": "civet", "status": "uncovered", "reason": "not found"},
+        ], "total": 4, "max_severity": "high", "corroborated": 1, "suppressed": 3,
+        "findings": [{"severity": "high", "rule": "R1", "file": "a", "line": 1,
+                      "evidence": "ev", "message": "msg", "corroborated_by": ["skillvet"]}],
+    }
+    text = agent_gate.render_text(report)
+    assert "未覆盖: civet（not found）" in text
+    assert "另有 3 条已抑制" in text
+    assert "互证" in text
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="agent-scan 需要 Node.js")
+def test_live_fixture_four_engines():
+    report = agent_gate.run_gate(
+        ROOT / "fixture", ROOT / "fixture" / "mcplock.json", ROOT.parents[2])
+    assert [c["status"] for c in report["coverage"]] == ["ok"] * 4
+    assert report["total"] >= 20
+    assert report["corroborated"] >= 4
+    assert report["max_severity"] == "critical"
