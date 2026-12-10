@@ -5,6 +5,8 @@
 当别人的工具在 agent 运行时拦一次调用，这里在代码合并之前给出确定性证据：
 同一行被两个独立引擎同时命中时，报告会标出互证——这是信任来自可复核，而不是来自模型判断。
 
+**先看结论**：[单文件 HTML 报告（可点回夹具行号）](report.html) · [为什么需要合并门禁（中文技术短文）](docs/WHY-CI-GATE.md) · [103 行原始输出](sample-report.txt)
+
 ## 3 步跑通（本机实测）
 
 四个工具目前未全部上架 PyPI，所以 demo 直接读取同源检出的源码；无需安装任何 Python 依赖
@@ -15,8 +17,8 @@
 for r in skillvet civet mcplock agent-scan; do git clone -q https://github.com/xuange-hu/$r.git; done
 git clone -q https://github.com/xuange-hu/xuange-hu.git profile
 
-# 2. 运行合并门禁（自动向上找到同级四个源码目录）
-cd profile/demos/agent-gate && python agent_gate.py demo --max-findings 14
+# 2. 运行合并门禁，并生成可点回夹具行号的单文件 HTML 报告
+cd profile/demos/agent-gate && python agent_gate.py demo --html report.html
 
 # 3. 当作 CI 门禁：有 high 及以上就 exit 1
 python agent_gate.py demo --fail-on high >/dev/null; echo "exit=$?"
@@ -44,6 +46,10 @@ agent-gate · fixture
 ```
 
 第 3 步输出：`exit=1`（有 critical/high 命中）。把 `--fail-on` 改成 `none` 则只出报告、退出 0。
+
+`--html PATH` 在原有文本/JSON 输出之外额外写出一份**自包含 HTML 报告**：三个标签页把同一批结论按
+严重度 / 引擎 / 互证重排，点击定位链接跳回 `fixture/<文件>#L<行号>`，可直接核对证据。文件与夹具
+同级放置时链接可用；报告不含时间戳，同一输入生成同一字节。
 
 ## 证据可复核
 
@@ -80,7 +86,7 @@ node ../../../agent-scan/bin/agent-scan.js fixture --format json --fail-on none
 python -m pytest tests/test_agent_gate.py -q -o addopts=
 ```
 
-9 个用例覆盖四种 JSON 形状归一化、同址互证、严重度排序与门禁阈值；其中 1 个集成用例实测四引擎同时运行。
+11 个用例覆盖四种 JSON 形状归一化、同址互证、严重度排序、门禁阈值与 HTML 报告的转义 / 定位链接；其中 1 个集成用例实测四引擎同时运行。
 
 ## License
 

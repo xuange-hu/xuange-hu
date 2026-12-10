@@ -13,7 +13,7 @@
 skillvet（技能 / MCP 配置）+ civet（工作流）+ mcplock（能力锁文件）+ agent-scan（JS 工具代码）
 四个独立引擎合并成一份报告，同一行被两个引擎同时命中会标出互证。
 
-[3 步跑通的 demo](demos/agent-gate/README.md) · [真实输出样本](demos/agent-gate/sample-report.txt)
+[先看单文件 HTML 报告（点回夹具行号）](demos/agent-gate/report.html) · [中文技术短文：为什么需要合并门禁](demos/agent-gate/docs/WHY-CI-GATE.md) · [3 步跑通的 demo](demos/agent-gate/README.md) · [原始输出样本](demos/agent-gate/sample-report.txt)
 
 ```text
 引擎: skillvet=14 · civet=7 · mcplock=5 · agent-scan=7

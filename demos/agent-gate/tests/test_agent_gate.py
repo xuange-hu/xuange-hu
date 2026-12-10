@@ -95,6 +95,41 @@ def test_render_reports_uncovered_and_suppressed(monkeypatch):
     assert "互证" in text
 
 
+def _html_report():
+    return {
+        "target": "/tmp/fixture", "coverage": [
+            {"source": "skillvet", "status": "ok", "findings": 1},
+            {"source": "civet", "status": "uncovered", "reason": "not found"},
+        ], "engines_ok": 1, "total": 1, "max_severity": "high", "corroborated": 0,
+        "suppressed": 2, "findings": [{
+            "source": "skillvet", "rule": "SKV009", "severity": "high",
+            "file": "SKILL.md", "line": 12, "evidence": "<script>alert(1)</script>",
+            "message": 'ignore "previous" instructions', "corroborated_by": [],
+        }],
+    }
+
+
+def test_render_html_escapes_evidence_and_links_to_fixture_line():
+    doc = agent_gate.render_html(_html_report())
+    assert "<script>alert(1)</script>" not in doc
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in doc
+    assert 'href="fixture/SKILL.md#L12"' in doc
+    assert '&quot;previous&quot;' in doc
+    for view in ("view-sev", "view-engine", "view-proof"):
+        assert 'id="' + view + '"' in doc
+    assert "另有 2 条被 --max-findings 抑制" in doc
+    assert "未覆盖: civet（not found）" in doc
+
+
+def test_render_html_mcplock_locator_has_no_line_anchor():
+    report = _html_report()
+    report["findings"][0].update(file="mcplock.json#tools/run_command", line=0)
+    doc = agent_gate.render_html(report)
+    assert 'href="fixture/mcplock.json"' in doc
+    assert "#L0" not in doc
+    assert "mcplock.json#tools/run_command" in doc
+
+
 @pytest.mark.skipif(shutil.which("node") is None, reason="agent-scan 需要 Node.js")
 def test_live_fixture_four_engines():
     report = agent_gate.run_gate(

@@ -15,6 +15,7 @@ agent-scan（JS/Node agent 代码）。零第三方依赖；只读取磁盘上�
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import shutil
@@ -22,6 +23,7 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 SEVERITIES = ("info", "low", "medium", "high", "critical")
 RANK = {name: i for i, name in enumerate(SEVERITIES)}
@@ -203,6 +205,164 @@ def render_text(report: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+_HTML_CSS = """
+:root{--bg:#f6f7f9;--card:#fff;--ink:#161a1f;--muted:#5b6572;--line:#e3e7ec;
+--crit:#b3261e;--high:#c2530a;--med:#8a6d00;--low:#2b6cb0;--info:#4a5568;--ok:#1b7f5a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:26px;margin:0 0 8px;letter-spacing:-.3px}
+.lead{font-size:15px;color:var(--muted);margin:0 0 18px;max-width:820px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.coverage{font-size:12px;color:var(--muted);margin:0 0 6px}
+.tabs{display:flex;gap:8px;margin:22px 0 14px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;border-bottom:1px solid var(--line)}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.group{margin:22px 0}
+.group h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.count{font-size:11px;color:var(--muted);background:#eceff3;border-radius:999px;padding:1px 8px}
+.f{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+.f.critical{border-left-color:var(--crit)}.f.high{border-left-color:var(--high)}
+.f.medium{border-left-color:var(--med)}.f.low{border-left-color:var(--low)}
+.f.info{border-left-color:var(--info)}
+.f-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sev{font-size:11px;font-weight:700;text-transform:uppercase;border-radius:4px;padding:1px 7px;background:#eceff3;color:var(--muted)}
+.sev.critical{color:var(--crit);background:#fdecea}.sev.high{color:var(--high);background:#fff0e3}
+.sev.medium{color:var(--med);background:#fff8dd}.sev.low{color:var(--low);background:#e8f1fb}
+.rule{font:600 13px/1.4 ui-monospace,Consolas,monospace}
+.src{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.loc{font:12px ui-monospace,Consolas,monospace;color:var(--low);text-decoration:none;word-break:break-all}
+.loc:hover{text-decoration:underline}
+.x{font-size:11px;color:var(--ok);background:#e8f5ef;border-radius:4px;padding:1px 7px}
+.ev{font:12px/1.5 ui-monospace,Consolas,monospace;background:#f4f6f8;border-radius:5px;padding:6px 9px;margin:7px 0 0;white-space:pre-wrap;word-break:break-all;color:#374151}
+.msg{color:var(--muted);margin:6px 0 0;font-size:13px}
+.steps{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-top:28px}
+.steps h2{font-size:15px;margin:0 0 8px}
+pre.code{background:#111827;color:#e5e7eb;border-radius:8px;padding:12px 14px;overflow:auto;font:12px/1.6 ui-monospace,Consolas,monospace}
+.note{font-size:12px;color:var(--muted)}
+footer{margin-top:28px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+"""
+
+_HTML_JS = """
+function pick(name,btn){
+  document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',String(t===btn));});
+  document.querySelectorAll('.view').forEach(function(v){v.hidden=(v.id!=='view-'+name);});
+}
+"""
+
+
+def _html_escape(value: Any) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def _html_card(item: dict[str, Any]) -> str:
+    """单条结论卡片；定位链接回到夹具原文，mcplock 用 lockfile#subject。"""
+    loc, line = str(item["file"]), int(item.get("line") or 0)
+    if line:
+        href = "fixture/" + quote(loc) + "#L" + str(line)
+        shown = f"{loc}:{line}"
+    else:
+        href = "fixture/" + quote(loc.split("#", 1)[0])
+        shown = loc
+    sev = str(item["severity"])
+    parts = [
+        '<article class="f ', _html_escape(sev), '"><div class="f-head">',
+        '<span class="sev ', _html_escape(sev), '">', _html_escape(sev), '</span>',
+        '<span class="rule">', _html_escape(item["rule"]), '</span>',
+        '<span class="src">', _html_escape(item["source"]), '</span>',
+        '<a class="loc" href="', _html_escape(href), '">', _html_escape(shown), '</a>',
+    ]
+    if item.get("corroborated_by"):
+        parts.append('<span class="x">互证 +' + _html_escape(", ".join(item["corroborated_by"])) + '</span>')
+    parts.append("</div>")
+    if item.get("evidence"):
+        parts.append('<pre class="ev">' + _html_escape(item["evidence"]) + "</pre>")
+    if item.get("message"):
+        parts.append('<p class="msg">' + _html_escape(item["message"]) + "</p>")
+    parts.append("</article>")
+    return "".join(parts)
+
+
+def _html_group(title: str, rows: list[dict[str, Any]], note: str = "") -> str:
+    if not rows:
+        return ""
+    head = '<section class="group"><h2>' + _html_escape(title) + \
+        '<span class="count">' + str(len(rows)) + "</span></h2>"
+    if note:
+        head += '<p class="note">' + _html_escape(note) + "</p>"
+    return head + "".join(_html_card(r) for r in rows) + "</section>"
+
+
+def render_html(report: dict[str, Any]) -> str:
+    """单文件 HTML 报告：同一批结论按严重度 / 引擎 / 互证三种视角切换。"""
+    findings: list[dict[str, Any]] = report["findings"]
+    coverage = " · ".join(
+        f"{c['source']}={c.get('findings', c['status'])}" for c in report["coverage"])
+    missing = [c for c in report["coverage"] if c["status"] != "ok"]
+    if missing:
+        coverage += " ｜ 未覆盖: " + "; ".join(
+            f"{c['source']}（{c['reason']}）" for c in missing)
+
+    by_severity = "".join(
+        _html_group(sev, [f for f in findings if f["severity"] == sev])
+        for sev in reversed(SEVERITIES))
+    by_engine = "".join(
+        _html_group(src, [f for f in findings if f["source"] == src])
+        for src in SOURCE_NAMES)
+    multi = [f for f in findings if f.get("corroborated_by")]
+    single = [f for f in findings if not f.get("corroborated_by")]
+    by_proof = (
+        _html_group("多引擎互证（同一文件同一行）", multi,
+                    "互证只做标记，不擅自提高上游给出的原始严重级别。")
+        + _html_group("单引擎独立发现", single)
+    )
+
+    stats = (
+        ('<div class="stat"><b>' + str(report["total"]) + "</b><span>条结论</span></div>"
+         '<div class="stat"><b>' + str(report["engines_ok"]) + "/4</b><span>引擎成功运行</span></div>"
+         '<div class="stat"><b>' + str(report["corroborated"]) + "</b><span>条同址互证</span></div>"
+         '<div class="stat"><b>' + _html_escape(report["max_severity"]) + "</b><span>最高严重度</span></div>")
+    )
+    suppressed = (f'<p class="note">另有 {report["suppressed"]} 条被 --max-findings 抑制；'
+                  "重新生成时调大该参数可查看全部。</p>") if report.get("suppressed") else ""
+    html_doc = (
+        "<!DOCTYPE html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\">"
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        "<title>agent-gate · AI agent 供应链静态证据报告</title>"
+        "<style>" + _HTML_CSS + "</style></head><body><div class=\"wrap\">"
+        "<header><h1>agent-gate · AI agent 供应链静态证据报告</h1>"
+        '<p class="lead">运行时防火墙在 agent 执行时拦一次调用；这里在合并之前给出确定性证据：'
+        "skillvet / civet / mcplock / agent-scan 四个独立引擎的结论合并成一份报告，"
+        "同一行被两个引擎同时命中会标出互证。<b>每条结论都能点回到夹具原文逐条复核。</b></p>"
+        '<div class="stats">' + stats + "</div>"
+        '<p class="coverage">引擎: ' + _html_escape(coverage) + "</p></header>"
+        '<div class="tabs">'
+        '<button class="tab" aria-selected="true" onclick="pick(\'sev\',this)">按严重度</button>'
+        '<button class="tab" aria-selected="false" onclick="pick(\'engine\',this)">按引擎</button>'
+        '<button class="tab" aria-selected="false" onclick="pick(\'proof\',this)">按互证</button>'
+        "</div>"
+        '<div class="view" id="view-sev">' + by_severity + "</div>"
+        '<div class="view" id="view-engine" hidden>' + by_engine + "</div>"
+        '<div class="view" id="view-proof" hidden>' + by_proof + "</div>"
+        + suppressed +
+        '<section class="steps"><h2>3 步复现（本报告由真实命令生成）</h2>'
+        '<pre class="code">for r in skillvet civet mcplock agent-scan; do git clone -q https://github.com/xuange-hu/$r.git; done\n'
+        'git clone -q https://github.com/xuange-hu/xuange-hu.git profile\n'
+        'cd profile/demos/agent-gate &amp;&amp; python agent_gate.py demo --html report.html\n'
+        'python agent_gate.py demo --fail-on high &gt;/dev/null; echo "exit=$?"</pre>'
+        '<p class="note">第 4 步在本地实测输出 <code>exit=1</code>；四个引擎全部跑不起来时退出 2，拒绝静默给出“通过”。</p>'
+        "</section>"
+        "<footer>agent-gate · 零第三方依赖 · 只读取磁盘文件，不执行被扫描项目的代码 · "
+        "确定性输出（不含时间戳）· 详细边界见 README.md</footer>"
+        "</div><script>" + _HTML_JS + "</script></body></html>\n"
+    )
+    return html_doc
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="四个静态引擎的合并 agent 供应链证据门禁")
     parser.add_argument("path", nargs="?", default=".", help="待扫描目录（默认当前目录）")
@@ -210,6 +370,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--tools-dir", help="四个工具同源检出的父目录（默认自动向上查找）")
     parser.add_argument("--lockfile", help="mcplock lockfile 路径（默认在目标目录内自动查找）")
     parser.add_argument("--json", action="store_true", help="输出合并 JSON")
+    parser.add_argument("--html", metavar="PATH", help="额外写出单文件 HTML 报告（可点回夹具行号）")
     parser.add_argument("--fail-on", choices=("none", *SEVERITIES), default="none")
     parser.add_argument("--max-findings", type=int, default=40)
     args = parser.parse_args(argv)
@@ -230,6 +391,11 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
         print(render_text(report))
+    if args.html:
+        out = Path(args.html).expanduser()
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(render_html(report), encoding="utf-8")
+        print(f"agent-gate: HTML 报告已写入 {out}", file=sys.stderr)
     if report["engines_ok"] == 0:
         print("agent-gate: 没有任何引擎成功运行，拒绝给出“通过”结论", file=sys.stderr)
         return 2
