@@ -13,6 +13,10 @@
 skillvet（技能 / MCP 配置）+ civet（工作流）+ mcplock（能力锁文件）+ agent-scan（JS 工具代码）
 四个独立引擎合并成一份报告，同一行被两个引擎同时命中会标出互证。
 
+**六段攻击链，一段不漏**：`AGENTS.md` 远程执行 → 提示注入 → MCP 配置投毒 → 能力锁文件放行进程执行 → `tools.js` 动态求值 → `pull_request_target` 带令牌提权。每段标注真实规则 ID 与行号，可逐条回到源码复核。
+
+![agent-gate 证据链：六段攻击链与规则 ID](demos/agent-gate/evidence-chain.svg)
+
 [先看单文件 HTML 报告（点回夹具行号）](demos/agent-gate/report.html) · [中文技术短文：为什么需要合并门禁](demos/agent-gate/docs/WHY-CI-GATE.md) · [3 步跑通的 demo](demos/agent-gate/README.md) · [原始输出样本](demos/agent-gate/sample-report.txt)
 
 ```text
