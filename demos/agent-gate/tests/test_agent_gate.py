@@ -130,6 +130,22 @@ def test_render_html_mcplock_locator_has_no_line_anchor():
     assert "mcplock.json#tools/run_command" in doc
 
 
+def test_missing_lockfile_is_uncovered_not_error(tmp_path, monkeypatch):
+    """真实仓库没有 MCP lockfile 时应显式 uncovered，而不是伪装成引擎 error。"""
+    called = []
+
+    def fake_build(source, target, lockfile, tools_dir, python):
+        called.append(source)
+        return None
+
+    monkeypatch.setattr(agent_gate, "build_command", fake_build)
+    report = agent_gate.run_gate(tmp_path, tmp_path / "mcplock.json", None)
+    cov = {c["source"]: c for c in report["coverage"]}
+    assert cov["mcplock"]["status"] == "uncovered"
+    assert "lockfile" in cov["mcplock"]["reason"]
+    assert "mcplock" not in called  # 无 lockfile 时根本不调用上游，避免非 JSON 报错被当成 error
+
+
 @pytest.mark.skipif(shutil.which("node") is None, reason="agent-scan 需要 Node.js")
 def test_live_fixture_four_engines():
     report = agent_gate.run_gate(

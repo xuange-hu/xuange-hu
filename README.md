@@ -17,7 +17,9 @@ skillvet（技能 / MCP 配置）+ civet（工作流）+ mcplock（能力锁文�
 
 ![agent-gate 证据链：六段攻击链与规则 ID](demos/agent-gate/evidence-chain.svg)
 
-[先看单文件 HTML 报告（点回夹具行号）](demos/agent-gate/report.html) · [中文技术短文：为什么需要合并门禁](demos/agent-gate/docs/WHY-CI-GATE.md) · [3 步跑通的 demo](demos/agent-gate/README.md) · [原始输出样本](demos/agent-gate/sample-report.txt)
+**不止扫夹具**：同一条命令扫了 7 个真实公开仓库，逐条给规则 ID 与文件行号，并把「真配置缺陷 / 教学样本自命中 / 能力面缺失」分开标注——每个行号都能自己复核。[看真实扫描实录 REAL-SCAN.md](demos/agent-gate/REAL-SCAN.md)。
+
+[先看单文件 HTML 报告（点回夹具行号）](demos/agent-gate/report.html) · [中文技术短文：为什么需要合并门禁](demos/agent-gate/docs/WHY-CI-GATE.md) · [3 步跑通的 demo](demos/agent-gate/README.md) · [真实扫描实录](demos/agent-gate/REAL-SCAN.md) · [原始输出样本](demos/agent-gate/sample-report.txt)
 
 ```text
 引擎: skillvet=14 · civet=7 · mcplock=5 · agent-scan=7

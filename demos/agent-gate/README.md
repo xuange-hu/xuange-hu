@@ -9,7 +9,9 @@
 
 ![agent-gate 证据链：六段攻击链与规则 ID](evidence-chain.svg)
 
-**先看结论**：[单文件 HTML 报告（可点回夹具行号）](report.html) · [为什么需要合并门禁（中文技术短文）](docs/WHY-CI-GATE.md) · [103 行原始输出](sample-report.txt)
+**先看结论**：[真实扫描实录（扫 7 个公开仓库）](REAL-SCAN.md) · [单文件 HTML 报告（可点回夹具行号）](report.html) · [为什么需要合并门禁（中文技术短文）](docs/WHY-CI-GATE.md) · [103 行夹具原始输出](sample-report.txt) · [真实仓库原始输出](sample-real-report.txt)
+
+**夹具会跑，真实仓库才有用**：[REAL-SCAN.md](REAL-SCAN.md) 记录用同一条命令扫 xuange-hu 的 7 个真实公开仓库，逐条给规则 ID 与真实行号，并把「真配置缺陷 / 教学样本自命中 / 能力面缺失」分开标注。
 
 ## 3 步跑通（本机实测）
 
@@ -90,7 +92,7 @@ node ../../../agent-scan/bin/agent-scan.js fixture --format json --fail-on none
 python -m pytest tests/test_agent_gate.py -q -o addopts=
 ```
 
-11 个用例覆盖四种 JSON 形状归一化、同址互证、严重度排序、门禁阈值与 HTML 报告的转义 / 定位链接；其中 1 个集成用例实测四引擎同时运行。
+12 个用例覆盖四种 JSON 形状归一化、同址互证、严重度排序、门禁阈值、HTML 报告的转义 / 定位链接、「无 MCP lockfile 显式 uncovered 而非 error」的降级；其中 1 个集成用例实测四引擎同时运行。
 
 ## License
 

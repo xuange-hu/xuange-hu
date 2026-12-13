@@ -142,6 +142,15 @@ def run_gate(
     findings: list[dict[str, Any]] = []
     coverage: list[dict[str, Any]] = []
     for source in SOURCE_NAMES:
+        # mcplock 只审 MCP lockfile 声明的能力面。真实仓库通常没有 lockfile，这不是错误：
+        # 若照常调用会把上游的非 JSON 报错伪装成引擎 error，让「扫真实项目」看起来是坏的。
+        # 显式记为 uncovered 并说明原因，符合「静默即失败」——不静默、也不误报故障。
+        if source == "mcplock" and not lockfile.is_file():
+            coverage.append({
+                "source": source, "status": "uncovered",
+                "reason": f"目标无 MCP lockfile（{lockfile.name}），无可审计的能力声明",
+            })
+            continue
         built = build_command(source, target, lockfile, tools_dir, python)
         if built is None:
             coverage.append({"source": source, "status": "uncovered", "reason": "未找到可执行文件，也未找到同源源码目录"})
