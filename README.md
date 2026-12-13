@@ -9,7 +9,7 @@
 
 ## 最新：seclint — 三个互不认识的审计器，指着同一行
 
-我写了七个单点审计器（Dockerfile / compose / sshd / cron / 密钥 / sudoers / TLS）。它们各自好用，
+我写了八个单点审计器（Dockerfile / compose / sshd / cron / 密钥 / sudoers / TLS / MCP）。它们各自好用，
 但没人会为了审一个仓库装七次、记七套参数、读七份输出。
 
 **seclint 只做分派和合并**：按文件名把文件交给对应引擎，全部通过 SARIF 收回，合并成一份报告，
@@ -31,7 +31,8 @@ tests/fixtures/Dockerfile
 ```
 
 第 3 行是重点：三个不共享代码、不共享解析器、不共享规则表的引擎，同时反对同一个 `ENV DB_PASSWORD`。
-这是项目唯一的主张——**互证让报告的第一行值得读**——而且它是实测出来的，不是承诺。
+compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` 在同一个 `DB_PASSWORD` 行上
+三方会审）。这是项目唯一的主张——**互证让报告的第一行值得读**——而且它是实测出来的，不是承诺。
 
 另外：`--write-baseline` / `--baseline` 让存量有 40 条问题的仓库今天就能开闸，之后只看新增。
 [仓库](https://github.com/xuange-hu/seclint) · [0.2.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.2.0)
@@ -108,8 +109,9 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 </details>
 
 <details>
-<summary><b>供应链 / 基础设施（10）</b></summary>
+<summary><b>供应链 / 基础设施（11）</b></summary>
 
+- [composelint](https://github.com/xuange-hu/composelint) — compose 文件审计：privileged、挂载 runtime socket、bind 挂载 /etc、明文口令，行号精确，自带 YAML 子集解析器（新）
 - [layerlint](https://github.com/xuange-hu/layerlint) — 唯一建模 stage→layer 的 Dockerfile 审计（上文主推）
 - [docklint](https://github.com/xuange-hu/docklint) — 三遍扫描 Dockerfile + compose + .dockerignore 之间的缝隙
 - [kubeguard](https://github.com/xuange-hu/kubeguard) — K8s 清单审计，37 规则 + 跨资源分析
