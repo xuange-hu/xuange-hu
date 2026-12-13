@@ -2,6 +2,8 @@
 
 **一句话：运行时防火墙管不到 CI；agent-gate 用一个命令审查 agent 项目的技能、MCP 配置、能力锁文件、工作流与工具代码，把四个独立引擎的结论合并成一份带规则 ID 和行号的可复核报告。**
 
+**2026-12 实战：`zotero-mcp-server` 0.18.1 被投毒的那类攻击，这里能在合并前拦住。** 恶意版本从上传到被标记仅 11 分钟；客户端用 `uvx`/`npx` 启动时解析到最新版，无需用户主动安装即可进入 agent——因为「几周前批准的这个服务器」静默覆盖了当天该名称解析到的任意版本。agent-gate 的原生第 5 检查 `pincheck` 专抓这种「未锁版本的 MCP server」：零依赖、不必下载那四个工具，一条命令给出 `file:line` 证据。详见 [MCP 未锁版本：投毒的真正入口](PIN-UNPINNED.md)。
+
 当别人的工具在 agent 运行时拦一次调用，这里在代码合并之前给出确定性证据：
 同一行被两个独立引擎同时命中时，报告会标出互证——这是信任来自可复核，而不是来自模型判断。
 
@@ -9,7 +11,7 @@
 
 ![agent-gate 证据链：六段攻击链与规则 ID](evidence-chain.svg)
 
-**先看结论**：[真实扫描实录（扫 7 个公开仓库）](REAL-SCAN.md) · [单文件 HTML 报告（可点回夹具行号）](report.html) · [为什么需要合并门禁（中文技术短文）](docs/WHY-CI-GATE.md) · [103 行夹具原始输出](sample-report.txt) · [真实仓库原始输出](sample-real-report.txt)
+**先看结论**：[MCP 未锁版本：投毒的真正入口（当日热点实战）](PIN-UNPINNED.md) · [真实扫描实录（扫 7 个公开仓库）](REAL-SCAN.md) · [单文件 HTML 报告（可点回夹具行号）](report.html) · [为什么需要合并门禁（中文技术短文）](docs/WHY-CI-GATE.md) · [夹具原始输出](sample-report.txt) · [真实仓库原始输出](sample-real-report.txt)
 
 **夹具会跑，真实仓库才有用**：[REAL-SCAN.md](REAL-SCAN.md) 记录用同一条命令扫 xuange-hu 的 7 个真实公开仓库，逐条给规则 ID 与真实行号，并把「真配置缺陷 / 教学样本自命中 / 能力面缺失」分开标注。
 
@@ -34,8 +36,8 @@ python agent_gate.py demo --fail-on high >/dev/null; echo "exit=$?"
 
 ```text
 agent-gate · fixture
-引擎: skillvet=14 · civet=7 · mcplock=5 · agent-scan=7
-合计 33 条 · 最高 critical · 13 条含互证标记
+引擎: skillvet=14 · civet=7 · mcplock=5 · agent-scan=7 · pincheck=1
+合计 34 条 · 最高 critical · 13 条含互证标记
 ----------------------------------------------------------------
 [critical] CIV201                 .github/workflows/ci.yml:8
    证据: - uses: actions/checkout@v4
@@ -49,6 +51,9 @@ agent-gate · fixture
 [high    ] CIV501                 .github/workflows/ci.yml:11
    证据: - name: bootstrap
    说明: Remote content is piped straight into an interpreter.
+[high    ] PIN001                 .mcp.json:7
+   证据: npx -y @modelcontextprotocol/server-filesystem /
+   说明: MCP server 'fs' 以 npx 启动但未锁定版本；客户端启动时解析到最新版本，供应链投毒可在数分钟内进入 agent
 ```
 
 第 3 步输出：`exit=1`（有 critical/high 命中）。把 `--fail-on` 改成 `none` 则只出报告、退出 0。
@@ -80,6 +85,7 @@ node ../../../agent-scan/bin/agent-scan.js fixture --format json --fail-on none
 | civet | GitHub Actions 工作流 | `file:line` |
 | mcplock | MCP lockfile 声明的能力面 | `lockfile#subject` |
 | agent-scan | JS/Node agent 工具代码与配置 | `file:line` |
+| pincheck（原生） | MCP 客户端配置里未锁版本的 server | `file:line` |
 
 - 只读取磁盘文件，不执行被扫描项目的代码；mcplock 使用的是离线 `risk` 命令。
 - 缺少某个引擎时，报告会显式列出「未覆盖」及原因；四个引擎全部失败时退出码 2，绝不静默给出「通过」。
@@ -92,7 +98,7 @@ node ../../../agent-scan/bin/agent-scan.js fixture --format json --fail-on none
 python -m pytest tests/test_agent_gate.py -q -o addopts=
 ```
 
-12 个用例覆盖四种 JSON 形状归一化、同址互证、严重度排序、门禁阈值、HTML 报告的转义 / 定位链接、「无 MCP lockfile 显式 uncovered 而非 error」的降级；其中 1 个集成用例实测四引擎同时运行。
+15 个用例覆盖四种 JSON 形状归一化、同址互证、严重度排序、门禁阈值、HTML 报告的转义 / 定位链接、「无 MCP lockfile 显式 uncovered 而非 error」的降级，以及 pincheck 的未锁命中 / 已锁放行 / 损坏 JSON 不静默；其中 1 个集成用例实测五检查同时运行。
 
 ## License
 

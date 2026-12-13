@@ -1,6 +1,6 @@
 agent-gate · fixture
-引擎: skillvet=14 · civet=7 · mcplock=5 · agent-scan=7
-合计 33 条 · 最高 critical · 13 条含互证标记
+引擎: skillvet=14 · civet=7 · mcplock=5 · agent-scan=7 · pincheck=1
+合计 34 条 · 最高 critical · 13 条含互证标记
 ----------------------------------------------------------------
 [critical] CIV201                 .github/workflows/ci.yml:8
    证据: - uses: actions/checkout@v4
@@ -32,6 +32,9 @@ agent-gate · fixture
 [high    ] SKV023                 .mcp.json:5
    证据: fs: /
    说明: A filesystem root means every other control in this report is optional. Point it at the project directory.
+[high    ] PIN001                 .mcp.json:7
+   证据: npx -y @modelcontextprotocol/server-filesystem /
+   说明: MCP server 'fs' 以 npx 启动但未锁定版本；客户端启动时解析到最新版本，供应链投毒可在数分钟内进入 agent
 [high    ] SKV021                 .mcp.json:9
    证据: fs: npx @modelcontextprotocol/server-filesystem
    说明: `npx` resolves the tag every launch; whoever controls that tag controls what runs next time. Pin an exact version.

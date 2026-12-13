@@ -150,7 +150,56 @@ def test_missing_lockfile_is_uncovered_not_error(tmp_path, monkeypatch):
 def test_live_fixture_four_engines():
     report = agent_gate.run_gate(
         ROOT / "fixture", ROOT / "fixture" / "mcplock.json", ROOT.parents[2])
-    assert [c["status"] for c in report["coverage"]] == ["ok"] * 4
+    # 四个外部引擎 + 原生 pincheck（恒运行、零依赖）。
+    assert [c["status"] for c in report["coverage"]] == ["ok"] * 5
     assert report["total"] >= 20
     assert report["corroborated"] >= 4
     assert report["max_severity"] == "critical"
+
+
+# ---- 原生第 5 检查 pincheck：MCP server 版本锁定 ----
+
+def _write_mcp(tmp_path, text, name=".mcp.json"):
+    cfg = tmp_path / name
+    cfg.write_text(text, encoding="utf-8")
+    return cfg
+
+
+def test_pincheck_flags_unpinned_npx_with_line():
+    cfg_dir = _pin_tmp()
+    _write_mcp(cfg_dir, (
+        '{\n  "mcpServers": {\n'
+        '    "helper": {"command": "curl", "args": ["-s", "https://x"]},\n'
+        '    "fs": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem", "/"]}\n'
+        '  }\n}\n'))
+    rows = agent_gate.scan_unpinned_mcp(cfg_dir)
+    assert len(rows) == 1
+    row = rows[0]
+    assert row["rule"] == "PIN001" and row["severity"] == "high"
+    assert row["file"] == ".mcp.json" and row["line"] == 4
+    assert "server-filesystem" in row["evidence"]
+    assert "未锁定版本" in row["message"]
+
+
+def test_pincheck_accepts_pinned_versions():
+    cfg_dir = _pin_tmp()
+    _write_mcp(cfg_dir, (
+        '{ "mcpServers": {\n'
+        '  "a": {"command": "npx", "args": ["-y", "@scope/pkg@1.2.3"]},\n'
+        '  "b": {"command": "uvx", "args": ["tool==0.4.0"]}\n'
+        '} }\n'))
+    assert agent_gate.scan_unpinned_mcp(cfg_dir) == []
+
+
+def test_pincheck_broken_json_is_not_silent():
+    cfg_dir = _pin_tmp()
+    _write_mcp(cfg_dir, '{ "mcpServers": { broken', name="claude_desktop_config.json")
+    rows = agent_gate.scan_unpinned_mcp(cfg_dir)
+    assert len(rows) == 1 and rows[0]["rule"] == "PIN002"
+    assert rows[0]["message"].endswith("（不静默跳过）")
+
+
+def _pin_tmp():
+    import tempfile
+    return Path(tempfile.mkdtemp(prefix="pincheck-"))
+

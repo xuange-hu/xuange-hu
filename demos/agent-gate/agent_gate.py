@@ -18,6 +18,7 @@ import argparse
 import html
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -28,6 +29,95 @@ from urllib.parse import quote
 SEVERITIES = ("info", "low", "medium", "high", "critical")
 RANK = {name: i for i, name in enumerate(SEVERITIES)}
 SOURCE_NAMES = ("skillvet", "civet", "mcplock", "agent-scan")
+
+# 原生第 5 检查：MCP server 版本锁定。不依赖外部工具，零依赖扫描 .mcp.json /
+# claude_desktop_config.json 里 command=npx/uvx/dnix 且未带 @version/==version 的条目。
+PIN_SOURCE = "pincheck"
+PIN_RULE = "PIN001"
+PIN_LAUNCHERS = ("npx", "uvx", "uv", "npm exec", "dnx", "dlx")
+MCP_CONFIG_NAMES = (".mcp.json", "mcp.json", "claude_desktop_config.json")
+
+
+def _is_version_pinned(args: list[str]) -> bool:
+    """判断 npx/uvx 的启动参数是否已锁定版本。
+
+    已锁定：包名@版本（server-filesystem@1.2.3 / @scope/pkg@0.3.0）、
+    uvx 的 pkg==version、--from pkg==version。未锁定：裸包名或只有 -y/--yes 之类的开关。
+    """
+    for arg in args:
+        if not isinstance(arg, str) or arg.startswith("-"):
+            continue
+        # 去掉可能的 --package/-p 之后的值由外层 args 提供，这里只看包名 token。
+        token = arg
+        if "==" in token:
+            return True
+        # 名称里可能自带 @scope（@scope/pkg@1.2.3），取最后一个 @ 才是版本分隔符。
+        at = token.rfind("@")
+        if at > 0 and re.search(r"\d", token[at + 1:]):
+            return True
+    return False
+
+
+def scan_unpinned_mcp(target: Path, config_names: tuple[str, ...] = MCP_CONFIG_NAMES) -> list[dict[str, Any]]:
+    """零依赖原生扫描：找出会随启动静默拉取最新版、且未锁版本的 MCP server。
+
+    仅读取 *.mcp.json / claude_desktop_config.json，不执行任何命令。每条结论带
+    file:line（server 键所在行）与原始 args，可回到配置逐字复核。JSON 解析失败时
+    记为一条 high 的 PIN002（配置不可读），绝不静默跳过——遵循「静默即失败」。
+    """
+    findings: list[dict[str, Any]] = []
+    seen: set[Path] = set()
+    for name in config_names:
+        for cfg in sorted(target.rglob(name)):
+            rp = cfg.resolve()
+            if rp in seen:
+                continue
+            seen.add(rp)
+            try:
+                text = cfg.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError) as exc:
+                findings.append({
+                    "source": PIN_SOURCE, "rule": "PIN002", "severity": "high",
+                    "file": cfg.relative_to(target).as_posix(), "line": 0,
+                    "evidence": f"{type(exc).__name__}: {exc}",
+                    "message": "MCP 客户端配置无法读取，版本锁定状态未知（不静默跳过）",
+                })
+                continue
+            try:
+                payload = json.loads(text)
+            except ValueError as exc:
+                findings.append({
+                    "source": PIN_SOURCE, "rule": "PIN002", "severity": "high",
+                    "file": cfg.relative_to(target).as_posix(), "line": 0,
+                    "evidence": str(exc)[:160],
+                    "message": "MCP 客户端配置不是合法 JSON，版本锁定状态未知（不静默跳过）",
+                })
+                continue
+            servers = payload.get("mcpServers", {}) if isinstance(payload, dict) else {}
+            if not isinstance(servers, dict):
+                continue
+            lines = text.splitlines()
+            rel = cfg.relative_to(target).as_posix()
+            for srv, spec in servers.items():
+                if not isinstance(spec, dict):
+                    continue
+                cmd = str(spec.get("command", "")).strip().lower()
+                args = spec.get("args", [])
+                if not isinstance(args, list):
+                    args = []
+                launcher = next((p for p in PIN_LAUNCHERS if cmd == p or cmd.endswith("/" + p)), None)
+                if launcher is None or _is_version_pinned(args):
+                    continue
+                line_no = next((i for i, ln in enumerate(lines, 1)
+                                if f'"{srv}"' in ln), 0)
+                findings.append({
+                    "source": PIN_SOURCE, "rule": PIN_RULE, "severity": "high",
+                    "file": rel, "line": line_no,
+                    "evidence": " ".join([cmd, *[str(a) for a in args]]).strip()[:200],
+                    "message": (f"MCP server '{srv}' 以 {launcher} 启动但未锁定版本；"
+                                "客户端启动时解析到最新版本，供应链投毒可在数分钟内进入 agent"),
+                })
+    return findings
 
 
 def normalize(source: str, payload: dict[str, Any], lockfile_name: str = "") -> list[dict[str, Any]]:
@@ -165,6 +255,12 @@ def run_gate(
             coverage.append({"source": source, "status": "ok", "findings": len(rows)})
         except (OSError, subprocess.SubprocessError, ValueError) as exc:
             coverage.append({"source": source, "status": "error", "reason": f"{type(exc).__name__}: {exc}"})
+
+    # 原生第 5 检查：零依赖、恒运行，不受外部工具是否检出影响。它让「四引擎全失败
+    # 拒绝给出通过」的语义保持不变——pincheck 单独记一条，不冒充那四个引擎。
+    pin_rows = scan_unpinned_mcp(target)
+    findings.extend(pin_rows)
+    coverage.append({"source": PIN_SOURCE, "status": "ok", "findings": len(pin_rows)})
 
     findings = corroborate(findings)
     findings = sort_findings(findings)
@@ -332,7 +428,7 @@ def render_html(report: dict[str, Any]) -> str:
 
     stats = (
         ('<div class="stat"><b>' + str(report["total"]) + "</b><span>条结论</span></div>"
-         '<div class="stat"><b>' + str(report["engines_ok"]) + "/4</b><span>引擎成功运行</span></div>"
+         '<div class="stat"><b>' + str(report["engines_ok"]) + "/5</b><span>检查成功运行</span></div>"
          '<div class="stat"><b>' + str(report["corroborated"]) + "</b><span>条同址互证</span></div>"
          '<div class="stat"><b>' + _html_escape(report["max_severity"]) + "</b><span>最高严重度</span></div>")
     )
