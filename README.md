@@ -18,7 +18,7 @@
 
 ```text
 $ seclint scan .
-seclint 0.4.0 · 7 engines · 5 files considered · 7 matched
+seclint 0.4.3 · 7 engines · 5 files considered · 7 matched
   secrets  2 files  2 findings   compose 1 files  8 findings
   dockerfile 1 files 6 findings  tls     1 files  4 findings
   container 2 files 10 findings  sshd    1 files  6 findings
@@ -36,7 +36,16 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
 三方会审）。这是项目唯一的主张——**互证让报告的第一行值得读**——而且它是实测出来的，不是承诺。
 
 另外：`--write-baseline` / `--baseline` 让存量有 40 条问题的仓库今天就能开闸，之后只看新增。
-[仓库](https://github.com/xuange-hu/seclint) · [0.4.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.4.0)
+
+在别人的仓库里落地只需要一步——action 从自己的 checkout 安装，不依赖 PyPI：
+
+```yaml
+- uses: xuange-hu/seclint@v1
+  with:
+    fail-on: error
+    upload-sarif: "true"
+```
+[仓库](https://github.com/xuange-hu/seclint) · [0.4.3 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.4.3)
 
 ![agent-gate 证据链：六段攻击链与规则 ID](demos/agent-gate/evidence-chain.svg)
 
