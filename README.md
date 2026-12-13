@@ -9,7 +9,8 @@
 
 ## 最新：seclint — 三个互不认识的审计器，指着同一行
 
-我写了八个单点审计器（Dockerfile / compose / sshd / cron / 密钥 / sudoers / TLS / MCP）。它们各自好用，
+我写了八个单点审计器（Dockerfile / compose / sshd / cron / 密钥 / sudoers / TLS / MCP），
+其中七支已经进了 seclint 的分派表。它们各自好用，
 但没人会为了审一个仓库装七次、记七套参数、读七份输出。
 
 **seclint 只做分派和合并**：按文件名把文件交给对应引擎，全部通过 SARIF 收回，合并成一份报告，
@@ -17,25 +18,25 @@
 
 ```text
 $ seclint scan .
-seclint 0.2.0 · 5 engines · 3 files considered · 4 matched
-  secrets  1 files  1 findings      sshd      1 files  6 findings
-  dockerfile 1 files  6 findings    cron      1 files  7 findings
-  container 1 files  3 findings
+seclint 0.4.0 · 7 engines · 5 files considered · 7 matched
+  secrets  2 files  2 findings   compose 1 files  8 findings
+  dockerfile 1 files 6 findings  tls     1 files  4 findings
+  container 2 files 10 findings  sshd    1 files  6 findings
 
 tests/fixtures/Dockerfile
      3  E  LYR401   'DB_PASSWORD' holds credential material by its name. ▲ [dockerfile]
      3  E  DRL012   ENV DB_PASSWORD holds a literal value that will be visible in the image config ▲ [container]
      3  N  db-password-assignment  Database password assignment (entropy=3.68) ▲ [secrets]
 
-23 findings (13 error, 5 warning, 5 note) · 7 corroborated · max error
+43 findings (22 error, 7 warning, 14 note) · 22 corroborated · max error
 ```
 
-第 3 行是重点：三个不共享代码、不共享解析器、不共享规则表的引擎，同时反对同一个 `ENV DB_PASSWORD`。
+第 8 行是重点：三个不共享代码、不共享解析器、不共享规则表的引擎，同时反对同一个 `DB_PASSWORD`。
 compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` 在同一个 `DB_PASSWORD` 行上
 三方会审）。这是项目唯一的主张——**互证让报告的第一行值得读**——而且它是实测出来的，不是承诺。
 
 另外：`--write-baseline` / `--baseline` 让存量有 40 条问题的仓库今天就能开闸，之后只看新增。
-[仓库](https://github.com/xuange-hu/seclint) · [0.2.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.2.0)
+[仓库](https://github.com/xuange-hu/seclint) · [0.4.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.4.0)
 
 ![agent-gate 证据链：六段攻击链与规则 ID](demos/agent-gate/evidence-chain.svg)
 
