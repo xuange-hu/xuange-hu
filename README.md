@@ -203,7 +203,7 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 </details>
 
 <details>
-<summary><b>取证 / 分析小工具（10）</b>（装完即有命令、带回归测试；除 workflowlint 要 PyYAML 外全部零依赖）</summary>
+<summary><b>取证 / 分析小工具（16）</b>（装完即有命令、带回归测试；除 workflowlint 要 PyYAML 外全部零依赖）</summary>
 
 - [entropy-lens](https://github.com/xuange-hu/entropy-lens) — 滑动窗口 Shannon 熵，给可疑区间精确字节偏移，另出自包含 HTML 热力图
 - [jwt-forensics](https://github.com/xuange-hu/jwt-forensics) — 离线拆 JWT：`alg=none`、RS256→HS256 密钥混淆、嵌入 jwk、恶意 kid，`--now` 固定时钟
@@ -214,7 +214,13 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 - [policy-ce-engine](https://github.com/xuange-hu/policy-ce-engine) — agent 工具调用的序列策略引擎：单看合法、连起来才是攻击的那种
 - [prompt-inject-lint](https://github.com/xuange-hu/prompt-inject-lint) — prompt / 工具描述进 LLM 前静态揪注入诱导模式，确定性、无 LLM 调用
 - [sbom-poison-diff](https://github.com/xuange-hu/sbom-poison-diff) — 两版 SBOM 对比，只报投毒信号：版本回退、维护者突变、同版本哈希变化、无归属新依赖
-- [workflowlint](https://github.com/xuange-hu/workflowlint) — GitHub Actions 十二规则：`pull_request_target` 签出 PR 头、事件载荷拼进 `run:`、可变 action ref 挨着 OIDC、整仓当产物
+- [workflowlint](https://github.com/xuange-hu/workflowlint) — GitHub Actions 十二规则：`pull_request_target` 签出 PR 头、事件载荷拼进 `run:`、可变 action ref 挨着 OIDC、整仓当产物；`pin` 把 tag 重写成 sha
+- [gitscrub](https://github.com/xuange-hu/gitscrub) — 验证密钥是否真从 Git 历史抹掉：只扫 `git log -p` 的新增行，删掉的那行不算现存
+- [pqscope](https://github.com/xuange-hu/pqscope) — 后量子迁移雷达：扫 RSA/ECDSA/DH 用法，按「算法风险 + 长期密钥 + 外部暴露」排迁移优先级并给 FIPS 203/204 替代
+- [mnemovet](https://github.com/xuange-hu/mnemovet) — agent 的 MEMORY / AGENTS.md 里的持久化注入：指令覆盖、对用户隐瞒、自我传播
+- [ctwatch](https://github.com/xuange-hu/ctwatch) — Certificate Transparency 新证书里找可疑签发：同形字仿冒、通配过宽、 issuer 不在白名单
+- [bpfwarden](https://github.com/xuange-hu/bpfwarden) — eBPF C 程序静态审计：无界 probe read、BPF_ANY 覆盖、`bpf_override_return`、unprivileged 加载
+- [timeline-forge](https://github.com/xuange-hu/timeline-forge) — 多源日志拼成一条攻击时间线，带时钟偏斜估计，每条事件同时显示原始与校正后时间
 
 </details>
 
