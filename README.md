@@ -11,14 +11,21 @@
 
 我写了十个单点审计器（Dockerfile / compose / .env / sshd / cron / 密钥 / TLS / sudoers / GitHub Actions），
 **十支全部进了 seclint 的分派表**。它们各自好用，
-但没人会为了审一个仓库装九次、记九套参数、读九份输出。
+但没人会为了审一个仓库装十次、记十套参数、读十份输出。
 
 **seclint 只做分派和合并**：按文件名把文件交给对应引擎，全部通过 SARIF 收回，合并成一份报告，
 并把"两个以上独立引擎命中同一行"标成**互证**——去掉全部噪音，只留最该看的那几行。
 
+一行装都不用装（一个 335 KiB 的 zipapp，带九个纯标准库引擎）：
+
+```bash
+curl -sSL -o seclint.pyz https://github.com/xuange-hu/seclint/releases/latest/download/seclint.pyz
+python3 seclint.pyz scan .
+```
+
 ```text
 $ seclint scan .
-seclint 0.10.0 · 10 engines · 8 files considered · 10 matched
+seclint 0.13.0 · 10 engines · 8 files considered · 10 matched
   secrets    3 files   4 findings   compose 1 files  8 findings
   dockerfile 1 files   6 findings   env     1 files  5 findings
   container  2 files  10 findings   tls     1 files  4 findings
@@ -61,7 +68,7 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
     fail-on: error
     upload-sarif: "true"
 ```
-[仓库](https://github.com/xuange-hu/seclint) · [0.10.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.10.0)
+[仓库](https://github.com/xuange-hu/seclint) · [v0.13.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.13.0)
 
 ![agent-gate 证据链：六段攻击链与规则 ID](demos/agent-gate/evidence-chain.svg)
 
