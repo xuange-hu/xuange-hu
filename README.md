@@ -9,29 +9,37 @@
 
 ## 最新：seclint — 三个互不认识的审计器，指着同一行
 
-我写了八个单点审计器（Dockerfile / compose / sshd / cron / 密钥 / sudoers / TLS / MCP），
-其中七支已经进了 seclint 的分派表。它们各自好用，
-但没人会为了审一个仓库装七次、记七套参数、读七份输出。
+我写了八个单点审计器（Dockerfile / compose / .env / sshd / cron / 密钥 / TLS / sudoers），
+**八支全部进了 seclint 的分派表**。它们各自好用，
+但没人会为了审一个仓库装八次、记八套参数、读八份输出。
 
 **seclint 只做分派和合并**：按文件名把文件交给对应引擎，全部通过 SARIF 收回，合并成一份报告，
 并把"两个以上独立引擎命中同一行"标成**互证**——去掉全部噪音，只留最该看的那几行。
 
 ```text
 $ seclint scan .
-seclint 0.4.3 · 7 engines · 5 files considered · 7 matched
-  secrets  2 files  2 findings   compose 1 files  8 findings
-  dockerfile 1 files 6 findings  tls     1 files  4 findings
-  container 2 files 10 findings  sshd    1 files  6 findings
+seclint 0.5.0 · 8 engines · 6 files considered · 8 matched
+  secrets    3 files   4 findings   compose 1 files  8 findings
+  dockerfile 1 files   6 findings   env     1 files  5 findings
+  container  2 files  10 findings   tls     1 files  4 findings
+  sshd       1 files   6 findings   cron    1 files  7 findings
+
+tests/fixtures/.env
+     2  E  ENV001   `DB_PASSWORD` holds a literal secret ▲ [env]
+     2  N  ENV008   `DB_PASSWORD` uses the `export` prefix ▲ [env]
+     2  N  db-password-assignment  Database password assignment (entropy=2.81) ▲ [secrets]
 
 tests/fixtures/Dockerfile
      3  E  LYR401   'DB_PASSWORD' holds credential material by its name. ▲ [dockerfile]
      3  E  DRL012   ENV DB_PASSWORD holds a literal value that will be visible in the image config ▲ [container]
      3  N  db-password-assignment  Database password assignment (entropy=3.68) ▲ [secrets]
 
-43 findings (22 error, 7 warning, 14 note) · 22 corroborated · max error
+50 findings (24 error, 9 warning, 17 note) · 28 corroborated · max error
 ```
 
-第 8 行是重点：三个不共享代码、不共享解析器、不共享规则表的引擎，同时反对同一个 `DB_PASSWORD`。
+最后一行是重点：三个不共享代码、不共享解析器、不共享规则表的引擎，同时反对同一个 `DB_PASSWORD`。
+`.env` 那一块同样如此——`ENV001` 判的是"这个键名不该有值"，`db-password-assignment` 判的是"这个值的熵像口令"，
+两条独立的推理落在同一行，才值得叫互证。
 compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` 在同一个 `DB_PASSWORD` 行上
 三方会审）。这是项目唯一的主张——**互证让报告的第一行值得读**——而且它是实测出来的，不是承诺。
 
@@ -45,7 +53,7 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
     fail-on: error
     upload-sarif: "true"
 ```
-[仓库](https://github.com/xuange-hu/seclint) · [0.4.3 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.4.3)
+[仓库](https://github.com/xuange-hu/seclint) · [0.5.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.5.0)
 
 ![agent-gate 证据链：六段攻击链与规则 ID](demos/agent-gate/evidence-chain.svg)
 
@@ -135,8 +143,9 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 </details>
 
 <details>
-<summary><b>供应链 / 基础设施（11）</b></summary>
+<summary><b>供应链 / 基础设施（12）</b></summary>
 
+- [envlint](https://github.com/xuange-hu/envlint) — `.env` 审计：`export` 前缀、重复键、未加引号含空格、URL 内嵌口令，15 规则（新）
 - [composelint](https://github.com/xuange-hu/composelint) — compose 文件审计：privileged、挂载 runtime socket、bind 挂载 /etc、明文口令，行号精确，自带 YAML 子集解析器（新）
 - [layerlint](https://github.com/xuange-hu/layerlint) — 唯一建模 stage→layer 的 Dockerfile 审计（上文主推）
 - [docklint](https://github.com/xuange-hu/docklint) — 三遍扫描 Dockerfile + compose + .dockerignore 之间的缝隙
