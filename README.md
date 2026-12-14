@@ -29,7 +29,8 @@ seclint 0.13.0 · 10 engines · 8 files considered · 10 matched
   secrets    3 files   4 findings   compose 1 files  8 findings
   dockerfile 1 files   6 findings   env     1 files  5 findings
   container  2 files  10 findings   tls     1 files  4 findings
-  sshd       1 files   6 findings   cron    1 files  7 findings
+  sshd       1 files   6 findings   sudo     1 files   5 findings
+  cron       1 files   7 findings   workflow 1 files   4 findings
 
 tests/fixtures/.env
      2  E  ENV001   `DB_PASSWORD` holds a literal secret ▲ [env]
