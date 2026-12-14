@@ -9,8 +9,8 @@
 
 ## 最新：seclint — 三个互不认识的审计器，指着同一行
 
-我写了九个单点审计器（Dockerfile / compose / .env / sshd / cron / 密钥 / TLS / sudoers），
-**九支全部进了 seclint 的分派表**。它们各自好用，
+我写了十个单点审计器（Dockerfile / compose / .env / sshd / cron / 密钥 / TLS / sudoers / GitHub Actions），
+**十支全部进了 seclint 的分派表**。它们各自好用，
 但没人会为了审一个仓库装九次、记九套参数、读九份输出。
 
 **seclint 只做分派和合并**：按文件名把文件交给对应引擎，全部通过 SARIF 收回，合并成一份报告，
@@ -18,7 +18,7 @@
 
 ```text
 $ seclint scan .
-seclint 0.9.0 · 9 engines · 7 files considered · 9 matched
+seclint 0.10.0 · 10 engines · 8 files considered · 10 matched
   secrets    3 files   4 findings   compose 1 files  8 findings
   dockerfile 1 files   6 findings   env     1 files  5 findings
   container  2 files  10 findings   tls     1 files  4 findings
@@ -34,7 +34,7 @@ tests/fixtures/Dockerfile
      3  E  DRL012   ENV DB_PASSWORD holds a literal value that will be visible in the image config ▲ [container]
      3  N  db-password-assignment  Database password assignment (entropy=3.68) ▲ [secrets]
 
-55 findings (29 error, 9 warning, 17 note) · 28 corroborated · max error
+59 findings (31 error, 9 warning, 19 note) · 28 corroborated · max error
 ```
 
 最后一行是重点：三个不共享代码、不共享解析器、不共享规则表的引擎，同时反对同一个 `DB_PASSWORD`。
@@ -61,7 +61,7 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
     fail-on: error
     upload-sarif: "true"
 ```
-[仓库](https://github.com/xuange-hu/seclint) · [0.9.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.9.0)
+[仓库](https://github.com/xuange-hu/seclint) · [0.10.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.10.0)
 
 ![agent-gate 证据链：六段攻击链与规则 ID](demos/agent-gate/evidence-chain.svg)
 
@@ -203,7 +203,7 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 </details>
 
 <details>
-<summary><b>取证 / 分析小工具（9）</b>（每个都零依赖、装完即有命令、带回归测试）</summary>
+<summary><b>取证 / 分析小工具（10）</b>（装完即有命令、带回归测试；除 workflowlint 要 PyYAML 外全部零依赖）</summary>
 
 - [entropy-lens](https://github.com/xuange-hu/entropy-lens) — 滑动窗口 Shannon 熵，给可疑区间精确字节偏移，另出自包含 HTML 热力图
 - [jwt-forensics](https://github.com/xuange-hu/jwt-forensics) — 离线拆 JWT：`alg=none`、RS256→HS256 密钥混淆、嵌入 jwk、恶意 kid，`--now` 固定时钟
@@ -214,6 +214,7 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 - [policy-ce-engine](https://github.com/xuange-hu/policy-ce-engine) — agent 工具调用的序列策略引擎：单看合法、连起来才是攻击的那种
 - [prompt-inject-lint](https://github.com/xuange-hu/prompt-inject-lint) — prompt / 工具描述进 LLM 前静态揪注入诱导模式，确定性、无 LLM 调用
 - [sbom-poison-diff](https://github.com/xuange-hu/sbom-poison-diff) — 两版 SBOM 对比，只报投毒信号：版本回退、维护者突变、同版本哈希变化、无归属新依赖
+- [workflowlint](https://github.com/xuange-hu/workflowlint) — GitHub Actions 十二规则：`pull_request_target` 签出 PR 头、事件载荷拼进 `run:`、可变 action ref 挨着 OIDC、整仓当产物
 
 </details>
 
@@ -233,4 +234,4 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 - 方向：汽车安全 CTF（UDS/CAN/V2X/ECU 固件）、AI agent 安全、供应链安全、Android 移动端
 - 装备：Kali + 水星 MW150US V4.0（RTL8188CUS，可监听抓包、不支持注入）
 
-<sub>最后更新：2026-12-14 · 53 个公开仓库（另有 6 个私有）</sub>
+<sub>最后更新：2026-12-14 · 54 个公开仓库（另有 6 个私有）</sub>
