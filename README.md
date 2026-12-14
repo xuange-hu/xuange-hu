@@ -248,4 +248,4 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 - 方向：汽车安全 CTF（UDS/CAN/V2X/ECU 固件）、AI agent 安全、供应链安全、Android 移动端
 - 装备：Kali + 水星 MW150US V4.0（RTL8188CUS，可监听抓包、不支持注入）
 
-<sub>最后更新：2026-12-14 · 60 个公开仓库（另有 6 个私有）</sub>
+<sub>最后更新：2026-12-14 · 63 个公开仓库（另有 6 个私有）</sub>
