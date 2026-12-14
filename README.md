@@ -18,7 +18,7 @@
 
 ```text
 $ seclint scan .
-seclint 0.5.0 · 8 engines · 6 files considered · 8 matched
+seclint 0.6.0 · 8 engines · 6 files considered · 8 matched
   secrets    3 files   4 findings   compose 1 files  8 findings
   dockerfile 1 files   6 findings   env     1 files  5 findings
   container  2 files  10 findings   tls     1 files  4 findings
@@ -43,7 +43,9 @@ tests/fixtures/Dockerfile
 compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` 在同一个 `DB_PASSWORD` 行上
 三方会审）。这是项目唯一的主张——**互证让报告的第一行值得读**——而且它是实测出来的，不是承诺。
 
-另外：`--write-baseline` / `--baseline` 让存量有 40 条问题的仓库今天就能开闸，之后只看新增。
+另外两件：`--write-baseline` / `--baseline` 让存量有 40 条问题的仓库今天就能开闸，之后只看新增；
+`seclint diff before.sarif after.sarif` 回答"这次改动有没有让树变差"——指纹不含行号，
+所以重构挪了代码不算新增；判的是**新增项**，修好 12 条又新进 1 条 error 依然红。
 
 在别人的仓库里落地只需要一步——action 从自己的 checkout 安装，不依赖 PyPI：
 
@@ -53,7 +55,7 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
     fail-on: error
     upload-sarif: "true"
 ```
-[仓库](https://github.com/xuange-hu/seclint) · [0.5.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.5.0)
+[仓库](https://github.com/xuange-hu/seclint) · [0.6.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.6.0)
 
 ![agent-gate 证据链：六段攻击链与规则 ID](demos/agent-gate/evidence-chain.svg)
 
