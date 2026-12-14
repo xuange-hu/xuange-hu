@@ -468,6 +468,161 @@ def render_html(report: dict[str, Any]) -> str:
     return html_doc
 
 
+_PIN_CSS = """
+:root{--bg:#f6f7f9;--card:#fff;--ink:#161a1f;--muted:#5b6572;--line:#e3e7ec;
+--danger:#b3261e;--warn:#c2530a;--ok:#1b7f5a;--code:#0f172a;--codeink:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:34px 20px 60px}
+.kicker{font:600 12px/1.4 ui-monospace,Consolas,monospace;color:var(--danger);letter-spacing:.4px;text-transform:uppercase}
+h1{font-size:30px;line-height:1.3;margin:8px 0 12px;letter-spacing:-.5px;max-width:820px}
+.lead{font-size:15px;color:var(--muted);margin:0 0 20px;max-width:820px}
+.lead b{color:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 26px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.metric b{display:block;font-size:30px;line-height:1.15;color:var(--danger);font-variant-numeric:tabular-nums}
+.metric span{font-size:12px;color:var(--muted)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 26px}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.pane h2{font-size:14px;margin:0 0 12px}
+.pane h2 code{font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+.code{background:var(--code);border-radius:7px;padding:10px 0;overflow:auto}
+.ln{display:flex;font:12px/1.7 ui-monospace,Consolas,monospace;color:#cbd5e1}
+.ln .no{flex:0 0 34px;text-align:right;padding-right:10px;color:#64748b;user-select:none}
+.ln code{white-space:pre;color:var(--codeink)}
+.ln.hit{background:rgba(179,38,30,.28)}
+.ln.hit .no{color:#fca5a5}
+.ln.hit code{color:#fecaca;font-weight:600}
+.cap{font-size:11px;color:var(--muted);margin:10px 0 0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--danger);margin-right:5px}
+.chain{list-style:none;margin:0;padding:0}
+.chain li{position:relative;padding:8px 0 8px 30px;border-left:2px solid var(--line);margin-left:8px}
+.chain li:last-child{border-left-color:transparent}
+.chain li::before{content:"";position:absolute;left:-7px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--warn);border:2px solid var(--card)}
+.chain li b{display:block;font-size:13px}
+.chain li span{font-size:12px;color:var(--muted)}
+.chain li.bad::before{background:var(--danger)}
+.f{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--danger);border-radius:8px;padding:12px 16px;margin:10px 0}
+.f-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rule{font:600 13px ui-monospace,Consolas,monospace;color:var(--danger)}
+.src{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.loc{font:12px ui-monospace,Consolas,monospace;color:#2b6cb0}
+.ev{font:12px/1.5 ui-monospace,Consolas,monospace;background:#f4f6f8;border-radius:5px;padding:7px 9px;margin:8px 0 0;white-space:pre-wrap;word-break:break-all;color:#374151}
+.msg{color:var(--muted);margin:6px 0 0;font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{background:#f0f2f5;font-size:12px;color:var(--muted)}
+tr:last-child td{border-bottom:none}
+code.inl{font:12px ui-monospace,Consolas,monospace;background:#f0f2f5;border-radius:3px;padding:1px 5px}
+.oktag{color:var(--ok);font-weight:600}.badtag{color:var(--danger);font-weight:600}
+.steps,.boundary{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-top:26px}
+.steps h2,.boundary h2{font-size:15px;margin:0 0 10px}
+pre.code{background:var(--code);color:var(--codeink);border-radius:8px;padding:12px 14px;overflow:auto;font:12px/1.65 ui-monospace,Consolas,monospace}
+.note{font-size:12px;color:var(--muted)}
+.boundary ul{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:13px}
+footer{margin-top:28px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:720px){.metrics{grid-template-columns:1fr}.duo{grid-template-columns:1fr}h1{font-size:24px}}
+"""
+
+
+def render_pin_html(target: Path, findings: list[dict[str, Any]]) -> str:
+    """专注的单文件 HTML：只讲「一行未锁配置 = 投毒入口」这一件事。
+
+    由真实扫描结果生成；配置行按 finding.file:line 高亮，结论卡片点回配置原文。
+    零外部资源、确定性（无时间戳）。与四引擎解耦——陌生人只 clone 主页仓即可生成。
+    """
+    pin = [f for f in findings if f.get("source") == PIN_SOURCE]
+    unpinned = [f for f in pin if f.get("rule") == PIN_RULE]
+
+    # 真实配置原文渲染：按文件收集命中行号，逐字显示（转义），命中行高亮。
+    hits: dict[str, set[int]] = {}
+    for f in unpinned:
+        if f.get("file"):
+            hits.setdefault(str(f["file"]), set()).add(int(f.get("line") or 0))
+    panels: list[str] = []
+    for rel, lines in sorted(hits.items()):
+        try:
+            raw = (target / rel).read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeDecodeError):
+            raw = []
+        rows = "".join(
+            '<div class="ln' + (" hit" if i in lines else "") + '"><span class="no">'
+            + str(i) + '</span><code>' + _html_escape(text) + "</code></div>"
+            for i, text in enumerate(raw, 1))
+        panels.append(
+            '<div class="pane"><h2>你的配置 <code>' + _html_escape(rel) + "</code></h2>"
+            '<div class="code">' + rows + "</div>"
+            '<p class="cap"><span class="dot"></span>红色行 = 未锁版本的 MCP server 启动命令</p></div>')
+    if not panels:
+        panels.append(
+            '<div class="pane"><h2>你的配置</h2><p class="note">'
+            "本次未在目标目录发现含未锁版本 server 的 MCP 配置文件。</p></div>")
+
+    chain = (
+        '<ol class="chain">'
+        '<li class="bad"><b>配置写的是名字，不是版本</b><span><code class="inl">npx -y @scope/server</code> 没有 <code class="inl">@1.2.3</code></span></li>'
+        '<li><b>客户端启动时解析到 latest</b><span>Claude Desktop / Cursor 自动拉起，无人批准新版本</span></li>'
+        '<li class="bad"><b>投毒版本进入 agent 进程</b><span>zotero-mcp-server 0.18.1：上传到被标记仅 11 分钟</span></li>'
+        '<li><b>MCP server 天生保管凭据</b><span>被攻陷时可读写你的邮件、令牌与仓库</span></li>'
+        "</ol>")
+
+    cards = "".join(
+        '<div class="f"><div class="f-head">'
+        '<span class="rule">' + _html_escape(f["rule"]) + "</span>"
+        '<span class="src">' + _html_escape(f["source"]) + "</span>"
+        '<a class="loc" href="fixture/' + quote(str(f["file"]))
+        + '#L' + str(int(f.get("line") or 0)) + '">'
+        + _html_escape(str(f["file"]) + ":" + str(int(f.get("line") or 0))) + "</a>"
+        "</div>"
+        + ('<pre class="ev">' + _html_escape(f["evidence"]) + "</pre>" if f.get("evidence") else "")
+        + ('<p class="msg">' + _html_escape(f["message"]) + "</p>" if f.get("message") else "")
+        + "</div>" for f in pin)
+    if not cards:
+        cards = '<p class="note">本次扫描没有 pincheck 结论（PIN001 / PIN002 均未命中）。</p>'
+
+    verdict = (
+        '<table><thead><tr><th>配置写法</th><th>判定</th><th>理由</th></tr></thead><tbody>'
+        '<tr><td><code class="inl">npx -y @scope/server</code></td><td class="badtag">未锁 · PIN001</td><td>每次启动解析到最新版</td></tr>'
+        '<tr><td><code class="inl">uvx zotero-mcp-server</code></td><td class="badtag">未锁 · PIN001</td><td>投毒事件的真实入口</td></tr>'
+        '<tr><td><code class="inl">npx @scope/server@1.2.3</code></td><td class="oktag">已锁</td><td>@ 后带数字版本（取最后一个 @）</td></tr>'
+        '<tr><td><code class="inl">uvx tool==0.4.0</code></td><td class="oktag">已锁</td><td>== 精确版本</td></tr>'
+        '<tr><td>配置损坏 / 不可读</td><td class="badtag">PIN002</td><td>显式报错，不静默跳过</td></tr>'
+        "</tbody></table>")
+
+    return (
+        '<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        "<title>agent-gate · 一行未锁配置，就是投毒入口</title>"
+        "<style>" + _PIN_CSS + "</style></head><body><div class=\"wrap\">"
+        '<div class="kicker">agent-gate · PIN001 · 零依赖原生检查</div>'
+        '<h1>一行未锁的 <code class="inl">npx</code>，<br>等于把凭据交给任何拿到维护者账号的人</h1>'
+        '<p class="lead">你几周前批准的是<b>「这个 MCP 服务器」</b>，客户端每次启动解析的却是<b>当天该名称指向的任意版本</b>。'
+        "agent-gate 把这条隐藏风险变成 <b>file:line</b> 证据，在代码合并之前就能拦住。零第三方依赖，只读取磁盘文件。</p>"
+        '<div class="metrics">'
+        '<div class="metric"><b>11</b><span>分钟投毒窗口（zotero 0.18.1）</span></div>'
+        '<div class="metric"><b>0</b><span>次用户主动安装</span></div>'
+        '<div class="metric"><b>' + str(len(unpinned)) + "</b><span>行未锁配置（本次扫描）</span></div>"
+        "</div>"
+        '<div class="duo"><div>' + "".join(panels)
+        + '</div><div class="pane"><h2>客户端启动时发生了什么</h2>' + chain + "</div></div>"
+        '<section><h2 style="font-size:15px">本次扫描证据（点击定位回到配置原文）</h2>' + cards + "</section>"
+        '<section style="margin-top:26px"><h2 style="font-size:15px">判定口径：什么算「已锁」</h2>' + verdict + "</section>"
+        '<div class="steps"><h2>3 步复现（只 clone 主页仓即可，无需四个引擎）</h2>'
+        '<pre class="code">git clone -q https://github.com/xuange-hu/xuange-hu.git profile\n'
+        "cd profile/demos/agent-gate\n"
+        "python agent_gate.py demo --pin-html pincheck.html</pre>"
+        '<p class="note">本机实测写出本文件；把 <code class="inl">demo</code> 换成任意仓库路径即可审自己的配置。'
+        "确定性输出：同一输入生成同一字节，无时间戳。</p></div>"
+        '<div class="boundary"><h2>诚实边界</h2><ul>'
+        '<li>只读取 <code class="inl">.mcp.json</code> / <code class="inl">mcp.json</code> / <code class="inl">claude_desktop_config.json</code>，不执行任何命令。</li>'
+        "<li>基于命令与参数的字面形状判定；经封装脚本间接锁版本会漏报（报了是真风险，没报不等于绝对安全）。</li>"
+        "<li>事实依据：StepSecurity / Socket / SWE Digest 对 zotero-mcp-server 0.18.1（2026-12-10）的公开披露。</li>"
+        "</ul></div>"
+        "<footer>agent-gate · 零第三方依赖 · 只读取磁盘文件 · 证据可复核 · 确定性输出 · MIT — xuange-hu</footer>"
+        "</div></body></html>\n"
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="四个静态引擎的合并 agent 供应链证据门禁")
     parser.add_argument("path", nargs="?", default=".", help="待扫描目录（默认当前目录）")
@@ -476,6 +631,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--lockfile", help="mcplock lockfile 路径（默认在目标目录内自动查找）")
     parser.add_argument("--json", action="store_true", help="输出合并 JSON")
     parser.add_argument("--html", metavar="PATH", help="额外写出单文件 HTML 报告（可点回夹具行号）")
+    parser.add_argument("--pin-html", metavar="PATH",
+                        help="专注报告：只讲未锁版本这一件事，零依赖、点回配置原文行")
     parser.add_argument("--fail-on", choices=("none", *SEVERITIES), default="none")
     parser.add_argument("--max-findings", type=int, default=40)
     args = parser.parse_args(argv)
@@ -486,6 +643,17 @@ def main(argv: list[str] | None = None) -> int:
     if not target.exists():
         print(f"agent-gate: 目标不存在: {target}", file=sys.stderr)
         return 2
+
+    # 专注报告模式：只跑零依赖 pincheck，与四引擎完全解耦。任何环境都能生成，
+    # 退出码 0/1 依据版本锁定门禁——让「一行未锁配置」成为可分享的单页证据。
+    if args.pin_html:
+        pin_rows = scan_unpinned_mcp(target)
+        out = Path(args.pin_html).expanduser()
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(render_pin_html(target, pin_rows), encoding="utf-8")
+        print(f"agent-gate: 未锁版本专注报告已写入 {out}（{len(pin_rows)} 条 pincheck 结论）",
+              file=sys.stderr)
+        return 1 if gate_reached(pin_rows, args.fail_on) else 0
     lockfile = (Path(args.lockfile).expanduser().resolve() if args.lockfile
                 else target / "mcplock.json")
     report = run_gate(target, lockfile, find_tools_dir(args.tools_dir, script_dir),

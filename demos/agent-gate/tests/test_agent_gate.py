@@ -203,3 +203,74 @@ def _pin_tmp():
     import tempfile
     return Path(tempfile.mkdtemp(prefix="pincheck-"))
 
+
+# ---- 未锁版本专注报告 --pin-html ----
+
+def _pin_report(tmp_path):
+    """构造一个带真实配置原文的 pincheck 结论集，供渲染测试复用。"""
+    cfg = _write_mcp(tmp_path, (
+        '{\n  "mcpServers": {\n'
+        '    "helper": {"command": "curl", "args": ["-s", "https://x"]},\n'
+        '    "fs": {"command": "npx", "args": ["-y", "@scope/server", "/"]}\n'
+        '  }\n}\n'))
+    rows = agent_gate.scan_unpinned_mcp(tmp_path)
+    return cfg, rows
+
+
+def test_pin_html_value_proposition_and_hotspot():
+    tmp = _pin_tmp()
+    _, rows = _pin_report(tmp)
+    doc = agent_gate.render_pin_html(tmp, rows)
+    assert "把凭据交给任何拿到维护者账号的人" in doc
+    assert "zotero-mcp-server 0.18.1" in doc
+    assert "11" in doc and "分钟投毒窗口" in doc
+    assert "PIN001" in doc and "未锁 · PIN001" in doc
+    assert "已锁" in doc
+
+
+def test_pin_html_highlights_hit_line_and_links_back():
+    tmp = _pin_tmp()
+    cfg, rows = _pin_report(tmp)
+    doc = agent_gate.render_pin_html(tmp, rows)
+    # 第 4 行是 'fs' 的 npx 启动；命中行须高亮，且原文逐字出现（JSON 引号已转义）。
+    assert '<div class="ln hit"><span class="no">4</span>' in doc
+    assert "@scope/server" in doc
+    assert 'href="fixture/.mcp.json#L4"' in doc
+    assert ".mcp.json:4" in doc
+
+
+def test_pin_html_escapes_config_and_is_deterministic():
+    tmp = _pin_tmp()
+    _write_mcp(tmp, (
+        '{ "mcpServers": {\n'
+        '  "x": {"command": "npx", "args": ["<img src=x onerror=alert(1)>"]}\n'
+        '} }\n'))
+    rows = agent_gate.scan_unpinned_mcp(tmp)
+    doc1 = agent_gate.render_pin_html(tmp, rows)
+    doc2 = agent_gate.render_pin_html(tmp, rows)
+    assert "<img src=x onerror=alert(1)>" not in doc1
+    assert "&lt;img src=x onerror=alert(1)&gt;" in doc1
+    assert doc1 == doc2  # 无时间戳，同一输入同一字节
+    assert "生成时间" not in doc1 and "generated at" not in doc1.lower()
+
+
+def test_pin_html_no_unpinned_renders_honest_empty_state():
+    tmp = _pin_tmp()
+    _write_mcp(tmp, '{ "mcpServers": {\n  "a": {"command": "npx", "args": ["@scope/pkg@1.2.3"]}\n} }')
+    rows = agent_gate.scan_unpinned_mcp(tmp)
+    doc = agent_gate.render_pin_html(tmp, rows)
+    assert "本次未在目标目录发现含未锁版本 server 的 MCP 配置文件" in doc
+    assert "本次扫描没有 pincheck 结论" in doc
+    assert '<b>0</b><span>行未锁配置' in doc
+
+
+def test_pin_html_cli_mode_writes_file_and_gate():
+    tmp = _pin_tmp()
+    _pin_report(tmp)
+    out = tmp / "nested" / "pincheck.html"
+    rc = agent_gate.main([str(tmp), "--pin-html", str(out), "--fail-on", "high"])
+    assert rc == 1
+    doc = out.read_text(encoding="utf-8")
+    assert "PIN001" in doc and "未锁 · PIN001" in doc
+    assert "按严重度" not in doc  # 专注报告不含四引擎合并视图的标签页
+

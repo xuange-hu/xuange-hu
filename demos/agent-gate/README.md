@@ -11,7 +11,9 @@
 
 ![agent-gate 证据链：六段攻击链与规则 ID](evidence-chain.svg)
 
-**先看结论**：[MCP 未锁版本：投毒的真正入口（当日热点实战）](PIN-UNPINNED.md) · [真实扫描实录（扫 7 个公开仓库）](REAL-SCAN.md) · [单文件 HTML 报告（可点回夹具行号）](report.html) · [为什么需要合并门禁（中文技术短文）](docs/WHY-CI-GATE.md) · [夹具原始输出](sample-report.txt) · [真实仓库原始输出](sample-real-report.txt)
+**先看结论**：[一行未锁配置 = 投毒入口（单页图证，30 秒看懂）](pincheck.html) · [MCP 未锁版本：投毒的真正入口（当日热点实战）](PIN-UNPINNED.md) · [真实扫描实录（扫 7 个公开仓库）](REAL-SCAN.md) · [单文件 HTML 报告（四引擎合并，可点回夹具行号）](report.html) · [为什么需要合并门禁（中文技术短文）](docs/WHY-CI-GATE.md) · [夹具原始输出](sample-report.txt) · [真实仓库原始输出](sample-real-report.txt)
+
+**只看一件事**：[pincheck.html](pincheck.html) 是一张自包含单页——把 `.mcp.json:7` 那行未锁的 `npx` 高亮出来，右边是「名字 → latest → 投毒 → 凭据」四步链，点证据卡直接跳回配置原文。零第三方依赖，`python agent_gate.py demo --pin-html pincheck.html` 由真实扫描生成，不是手写静态页。它与四引擎完全解耦：只 clone 本仓也能跑。
 
 **夹具会跑，真实仓库才有用**：[REAL-SCAN.md](REAL-SCAN.md) 记录用同一条命令扫 xuange-hu 的 7 个真实公开仓库，逐条给规则 ID 与真实行号，并把「真配置缺陷 / 教学样本自命中 / 能力面缺失」分开标注。
 
@@ -30,6 +32,9 @@ cd profile/demos/agent-gate && python agent_gate.py demo --html report.html
 
 # 3. 当作 CI 门禁：有 high 及以上就 exit 1
 python agent_gate.py demo --fail-on high >/dev/null; echo "exit=$?"
+
+# 只讲「未锁版本」这一件事的单页图证（零依赖，无需四个引擎）
+python agent_gate.py demo --pin-html pincheck.html --fail-on high; echo "pin_exit=$?"
 ```
 
 第 2 步的真实输出（节选，完整版见 `sample-report.txt`）：
@@ -98,7 +103,7 @@ node ../../../agent-scan/bin/agent-scan.js fixture --format json --fail-on none
 python -m pytest tests/test_agent_gate.py -q -o addopts=
 ```
 
-15 个用例覆盖四种 JSON 形状归一化、同址互证、严重度排序、门禁阈值、HTML 报告的转义 / 定位链接、「无 MCP lockfile 显式 uncovered 而非 error」的降级，以及 pincheck 的未锁命中 / 已锁放行 / 损坏 JSON 不静默；其中 1 个集成用例实测五检查同时运行。
+20 个用例覆盖四种 JSON 形状归一化、同址互证、严重度排序、门禁阈值、HTML 报告的转义 / 定位链接、「无 MCP lockfile 显式 uncovered 而非 error」的降级，以及 pincheck 的未锁命中 / 已锁放行 / 损坏 JSON 不静默；新增 `--pin-html` 专注报告的断言（价值主张、命中行高亮与点回、转义与确定性、空结果诚实降级、CLI 门禁退出码）。其中 1 个集成用例实测五检查同时运行。
 
 ## License
 
