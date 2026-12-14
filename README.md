@@ -18,7 +18,7 @@
 
 ```text
 $ seclint scan .
-seclint 0.6.0 · 8 engines · 6 files considered · 8 matched
+seclint 0.7.0 · 8 engines · 6 files considered · 8 matched
   secrets    3 files   4 findings   compose 1 files  8 findings
   dockerfile 1 files   6 findings   env     1 files  5 findings
   container  2 files  10 findings   tls     1 files  4 findings
@@ -47,6 +47,12 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
 `seclint diff before.sarif after.sarif` 回答"这次改动有没有让树变差"——指纹不含行号，
 所以重构挪了代码不算新增；判的是**新增项**，修好 12 条又新进 1 条 error 依然红。
 
+`--changed` 只扫 git 说变过的文件（含未跟踪的新文件——那个刚建出来的 `.env` 正好在这类里），
+树级引擎会明确跳过并在 stderr 说一声：看起来完整的不完整扫描比不扫更糟。
+
+三个仓库（seclint / composelint / envlint）的 CI 现在都用整支车队扫自己，
+以提交的 baseline 作闸门——测试夹具本来就是"坏的"，新出现的才算事故。
+
 在别人的仓库里落地只需要一步——action 从自己的 checkout 安装，不依赖 PyPI：
 
 ```yaml
@@ -55,7 +61,7 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
     fail-on: error
     upload-sarif: "true"
 ```
-[仓库](https://github.com/xuange-hu/seclint) · [0.6.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.6.0)
+[仓库](https://github.com/xuange-hu/seclint) · [0.7.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.7.0)
 
 ![agent-gate 证据链：六段攻击链与规则 ID](demos/agent-gate/evidence-chain.svg)
 
