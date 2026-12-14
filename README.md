@@ -202,6 +202,21 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 
 </details>
 
+<details>
+<summary><b>取证 / 分析小工具（9）</b>（每个都零依赖、装完即有命令、带回归测试）</summary>
+
+- [entropy-lens](https://github.com/xuange-hu/entropy-lens) — 滑动窗口 Shannon 熵，给可疑区间精确字节偏移，另出自包含 HTML 热力图
+- [jwt-forensics](https://github.com/xuange-hu/jwt-forensics) — 离线拆 JWT：`alg=none`、RS256→HS256 密钥混淆、嵌入 jwk、恶意 kid，`--now` 固定时钟
+- [constant-time-audit](https://github.com/xuange-hu/constant-time-audit) — 时序侧信道候选点静态扫描，命中即给 `文件:行号` 与原始代码行
+- [canary-config-diff](https://github.com/xuange-hu/canary-config-diff) — 配置漂移：忽略注释/顺序/引号/布尔写法，只报改变运行时行为的那几条，且把压掉的噪声数显式输出
+- [blast-radius](https://github.com/xuange-hu/blast-radius) — 凭据泄露最坏能碰到什么：principal 出发的图可达性 BFS + 最短授权链，可出 Graphviz
+- [attest-chain](https://github.com/xuange-hu/attest-chain) — 声明与产物一致性核验（subject digest / builder / source / materials），并明确不冒充签名验证
+- [policy-ce-engine](https://github.com/xuange-hu/policy-ce-engine) — agent 工具调用的序列策略引擎：单看合法、连起来才是攻击的那种
+- [prompt-inject-lint](https://github.com/xuange-hu/prompt-inject-lint) — prompt / 工具描述进 LLM 前静态揪注入诱导模式，确定性、无 LLM 调用
+- [sbom-poison-diff](https://github.com/xuange-hu/sbom-poison-diff) — 两版 SBOM 对比，只报投毒信号：版本回退、维护者突变、同版本哈希变化、无归属新依赖
+
+</details>
+
 ---
 
 ## 设计信条
@@ -218,4 +233,4 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 - 方向：汽车安全 CTF（UDS/CAN/V2X/ECU 固件）、AI agent 安全、供应链安全、Android 移动端
 - 装备：Kali + 水星 MW150US V4.0（RTL8188CUS，可监听抓包、不支持注入）
 
-<sub>最后更新：2026-12-08 · 38 repositories</sub>
+<sub>最后更新：2026-12-14 · 53 个公开仓库（另有 6 个私有）</sub>
