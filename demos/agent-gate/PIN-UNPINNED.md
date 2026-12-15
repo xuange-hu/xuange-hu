@@ -75,6 +75,7 @@ agent-gate · fixture
 
 - 只读取 `.mcp.json` / `mcp.json` / `claude_desktop_config.json`，不解析环境变量替换或注释型 JSONC 之外的动态配置。
 - 判定基于命令与参数的字面形状；通过封装脚本间接锁版本的情况会漏报（报了就是真风险，没报不等于绝对安全）。
+- 事实依据均可点开核对：[InfraStack 完整时间线](https://infrastack.ai/live/CMP-202612-clguol)（provenance 有效、GHCR 4 天未清）、[Cyberbreachnet](https://cyberbreachnet.com/news/official-zotero-mcp-server-release-hijacked-to-deliver-malware-for-windows-and-macos)（StepSecurity / Socket / SafeDep 复盘）、[Endor Labs 时间线（中文）](https://developer.cloud.tencent.com/article/2809092)、[MIOU 行动](https://eyeon.ai/zh/f/4382)。深度复盘与三道防线排序见 [docs/PIN-ATTACK-STORY.md](docs/PIN-ATTACK-STORY.md)。
 - 本文事实依据：腾讯云开发者社区《zotero-mcp-server 0.18.1 投毒事件复盘》（2026-12-10）、
   ctxsec.com「Context & Harness Attacks」PostHog 事件（2026-12-11）、
   Microsoft Threat Intelligence 关于 ClickFix + AI 编码代理的告警（2026-12-08）。

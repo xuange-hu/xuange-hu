@@ -520,6 +520,7 @@ code.inl{font:12px ui-monospace,Consolas,monospace;background:#f0f2f5;border-rad
 pre.code{background:var(--code);color:var(--codeink);border-radius:8px;padding:12px 14px;overflow:auto;font:12px/1.65 ui-monospace,Consolas,monospace}
 .note{font-size:12px;color:var(--muted)}
 .boundary ul{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:13px}
+.boundary a,.boundary a:visited{color:#2b6cb0}
 footer{margin-top:28px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:720px){.metrics{grid-template-columns:1fr}.duo{grid-template-columns:1fr}h1{font-size:24px}}
 """
@@ -562,7 +563,7 @@ def render_pin_html(target: Path, findings: list[dict[str, Any]]) -> str:
         '<ol class="chain">'
         '<li class="bad"><b>配置写的是名字，不是版本</b><span><code class="inl">npx -y @scope/server</code> 没有 <code class="inl">@1.2.3</code></span></li>'
         '<li><b>客户端启动时解析到 latest</b><span>Claude Desktop / Cursor 自动拉起，无人批准新版本</span></li>'
-        '<li class="bad"><b>投毒版本进入 agent 进程</b><span>zotero-mcp-server 0.18.1：上传到被标记仅 11 分钟</span></li>'
+        '<li class="bad"><b>投毒版本进入 agent 进程</b><span>zotero-mcp-server 0.18.1：带有效 provenance，上传到被标记仅 11 分钟</span></li>'
         '<li><b>MCP server 天生保管凭据</b><span>被攻陷时可读写你的邮件、令牌与仓库</span></li>'
         "</ol>")
 
@@ -597,6 +598,7 @@ def render_pin_html(target: Path, findings: list[dict[str, Any]]) -> str:
         '<div class="kicker">agent-gate · PIN001 · 零依赖原生检查</div>'
         '<h1>一行未锁的 <code class="inl">npx</code>，<br>等于把凭据交给任何拿到维护者账号的人</h1>'
         '<p class="lead">你几周前批准的是<b>「这个 MCP 服务器」</b>，客户端每次启动解析的却是<b>当天该名称指向的任意版本</b>。'
+        "那个恶意包带着<b>有效的 provenance attestation</b>和 6400 star——信任信号全齐，仍然中招。"
         "agent-gate 把这条隐藏风险变成 <b>file:line</b> 证据，在代码合并之前就能拦住。零第三方依赖，只读取磁盘文件。</p>"
         '<div class="metrics">'
         '<div class="metric"><b>11</b><span>分钟投毒窗口（zotero 0.18.1）</span></div>'
@@ -616,7 +618,13 @@ def render_pin_html(target: Path, findings: list[dict[str, Any]]) -> str:
         '<div class="boundary"><h2>诚实边界</h2><ul>'
         '<li>只读取 <code class="inl">.mcp.json</code> / <code class="inl">mcp.json</code> / <code class="inl">claude_desktop_config.json</code>，不执行任何命令。</li>'
         "<li>基于命令与参数的字面形状判定；经封装脚本间接锁版本会漏报（报了是真风险，没报不等于绝对安全）。</li>"
-        "<li>事实依据：StepSecurity / Socket / SWE Digest 对 zotero-mcp-server 0.18.1（2026-12-10）的公开披露。</li>"
+        '<li>事实依据（点开可核对）：'
+        '<a href="https://infrastack.ai/live/CMP-202612-clguol">InfraStack 完整时间线（provenance 有效、GHCR 4 天未清）</a> · '
+        '<a href="https://cyberbreachnet.com/news/official-zotero-mcp-server-release-hijacked-to-deliver-malware-for-windows-and-macos">Cyberbreachnet（StepSecurity / Socket / SafeDep 复盘）</a> · '
+        '<a href="https://developer.cloud.tencent.com/article/2809092">Endor Labs 时间线（中文）</a> · '
+        '<a href="https://eyeon.ai/zh/f/4382">MIOU 行动（刷量 star 与机器人提交）</a>。</li>'
+        '<li>为什么 provenance 不够：恶意版本带有效 attestation 与 6400 star，信任信号全齐仍中招；'
+        '锁到精确版本是唯一可靠防线。深度复盘见 <a href="docs/PIN-ATTACK-STORY.md">PIN-ATTACK-STORY.md</a>。</li>'
         "</ul></div>"
         "<footer>agent-gate · 零第三方依赖 · 只读取磁盘文件 · 证据可复核 · 确定性输出 · MIT — xuange-hu</footer>"
         "</div></body></html>\n"

@@ -274,3 +274,34 @@ def test_pin_html_cli_mode_writes_file_and_gate():
     assert "PIN001" in doc and "未锁 · PIN001" in doc
     assert "按严重度" not in doc  # 专注报告不含四引擎合并视图的标签页
 
+
+def test_pin_html_cites_clickable_sources():
+    """诚实边界的事实依据必须可点开，且点明 provenance 有效的反直觉事实。"""
+    tmp = _pin_tmp()
+    _, rows = _pin_report(tmp)
+    doc = agent_gate.render_pin_html(tmp, rows)
+    for url in (
+        "https://infrastack.ai/live/CMP-202612-clguol",
+        "https://cyberbreachnet.com/news/official-zotero-mcp-server-release-hijacked-to-deliver-malware-for-windows-and-macos",
+        "https://developer.cloud.tencent.com/article/2809092",
+        "https://eyeon.ai/zh/f/4382",
+    ):
+        assert 'href="' + url + '"' in doc
+    assert "有效的 provenance attestation" in doc
+    assert "6400 star" in doc
+    assert 'href="docs/PIN-ATTACK-STORY.md"' in doc
+    assert "事实依据：StepSecurity / Socket / SWE Digest" not in doc  # 旧的无出处文字已移除
+
+
+def test_pin_attack_story_doc_syncs_with_tool_and_facts():
+    """深度复盘须有可点开出处、与 PIN001 证据逐字一致、命令可复核。"""
+    story = (ROOT / "docs" / "PIN-ATTACK-STORY.md").read_text(encoding="utf-8")
+    assert "provenance attestation" in story
+    assert "94 步" in story and "MIOU" in story and "GHCR" in story
+    assert "PIN001" in story and ".mcp.json:7" in story
+    assert "npx -y @modelcontextprotocol/server-filesystem /" in story
+    assert "--pin-html pincheck.html --fail-on high" in story
+    assert "python -m pytest tests/test_agent_gate.py -q -o addopts=" in story
+    assert story.count("](http") >= 5  # 时间线与出处均可点开
+    assert "https://infrastack.ai/live/CMP-202612-clguol" in story
+
