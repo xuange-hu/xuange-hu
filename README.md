@@ -73,6 +73,8 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
 
 ![agent-gate 证据链：六段攻击链与规则 ID](demos/agent-gate/evidence-chain.svg)
 
+![agent-gate 三道防线：锁精确版本 > 审启动入口 > provenance/star](demos/agent-gate/defense-ladder.svg)
+
 ## 另一条主线：AI agent 供应链门禁
 
 运行时防火墙在 agent 执行时拦一次调用；**agent-gate 在 CI 里给出确定性证据**：
@@ -83,7 +85,7 @@ skillvet（技能 / MCP 配置）+ civet（工作流）+ mcplock（能力锁文�
 
 **不止扫夹具**：同一条命令扫了 7 个真实公开仓库，逐条给规则 ID 与文件行号，并把「真配置缺陷 / 教学样本自命中 / 能力面缺失」分开标注——每个行号都能自己复核。[看真实扫描实录 REAL-SCAN.md](demos/agent-gate/REAL-SCAN.md)。
 
-**当日热点实战**：[为什么 provenance 有效仍中招（zotero 深度复盘 + 5 条可点出处 + 三道防线排序）](demos/agent-gate/docs/PIN-ATTACK-STORY.md) · [一行未锁配置 = 投毒入口（单页图证，30 秒看懂）](demos/agent-gate/pincheck.html) · [MCP 未锁版本：投毒的真正入口（zotero 事件复盘 + 3 步复现）](demos/agent-gate/PIN-UNPINNED.md)。恶意版本带有效 provenance attestation 与 6400 star——信任信号全齐仍中招；唯一可靠防线是锁到精确版本。
+**当日热点实战**：[为什么 provenance 有效仍中招（zotero 深度复盘 + 6 条可点出处 + 三道防线排序）](demos/agent-gate/docs/PIN-ATTACK-STORY.md) · [一行未锁配置 = 投毒入口（单页图证，30 秒看懂）](demos/agent-gate/pincheck.html) · [MCP 未锁版本：投毒的真正入口（zotero 事件复盘 + 3 步复现）](demos/agent-gate/PIN-UNPINNED.md)。恶意版本带有效 provenance attestation 与 6400 star——信任信号全齐仍中招；唯一可靠防线是锁到精确版本。
 
 [先看单页图证：`pincheck.html`](demos/agent-gate/pincheck.html) · [四引擎合并 HTML 报告（点回夹具行号）](demos/agent-gate/report.html) · [中文技术短文：为什么需要合并门禁](demos/agent-gate/docs/WHY-CI-GATE.md) · [3 步跑通的 demo](demos/agent-gate/README.md) · [真实扫描实录](demos/agent-gate/REAL-SCAN.md) · [原始输出样本](demos/agent-gate/sample-report.txt)
 

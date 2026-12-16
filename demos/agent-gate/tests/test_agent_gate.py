@@ -293,6 +293,26 @@ def test_pin_html_cites_clickable_sources():
     assert "事实依据：StepSecurity / Socket / SWE Digest" not in doc  # 旧的无出处文字已移除
 
 
+def test_pin_html_defense_ladder_has_clickable_sources_and_pin_location():
+    """单页里的三道防线须与 defense-ladder.svg 同序，且每级出处可点、①级回查 PIN001。"""
+    tmp = _pin_tmp()
+    _, rows = _pin_report(tmp)
+    doc = agent_gate.render_pin_html(tmp, rows)
+    assert doc.index("锁精确版本") < doc.index("审启动入口") < doc.index("provenance / star")
+    for url in (
+        "https://infrastack.ai/live/CMP-202612-clguol",
+        "https://cyberbreachnet.com/news/official-zotero-mcp-server-release-hijacked-to-deliver-malware-for-windows-and-macos",
+        "https://developer.cloud.tencent.com/article/2809092",
+        "https://eyeon.ai/zh/f/4381",
+        "https://eyeon.ai/zh/f/4382",
+        "https://labs.cloudsecurityalliance.org/research/csa-research-note-zotero-mcp-server-release-hijack-20261215",
+    ):
+        assert 'href="' + url + '"' in doc
+    assert 'href="defense-ladder.svg"' in doc
+    assert "PIN001" in doc and "fixture/.mcp.json#L4" in doc  # 本夹具的未锁 npx 在第 4 行
+    assert "provenance 是身份证，不是体检报告" in doc
+
+
 def test_pin_attack_story_doc_syncs_with_tool_and_facts():
     """深度复盘须有可点开出处、与 PIN001 证据逐字一致、命令可复核。"""
     story = (ROOT / "docs" / "PIN-ATTACK-STORY.md").read_text(encoding="utf-8")

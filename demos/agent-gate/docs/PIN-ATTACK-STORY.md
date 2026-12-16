@@ -66,6 +66,8 @@ AWS MadPot 蜜罐 12 个月回顾（2026-12-03）记录：攻击者在暴露的 
 
 **一句话记忆**：provenance 是身份证，不是体检报告；锁版本才是把「今天解析到什么」变成确定的。
 
+这三级的排序不是主观判断：云安全联盟（CSA）在 12-15 的研究笔记中逐条给出同一结论——精确版本 pin 与不可变 digest 是消费侧唯一可靠防线；冷却期与早期检测 feeds 只能压窄窗口；「verified」attestation 不应作为自动放行依据。[出处 6](#7-出处均可点击核对) 本节也做成一张可嵌入 README 的单文件图：`defense-ladder.svg`，每级挂上述出处编号，第 ① 级另挂 `PIN001` 与 `fixture/.mcp.json:7` 定位，逐字可回查。
+
 ---
 
 ## 4. 把这件事变成 CI 里的一条证据
@@ -134,5 +136,6 @@ agent-gate: 未锁版本专注报告已写入 pincheck.html（1 条 pincheck 结
 3. [腾讯云开发者社区 — zotero-mcp-server 0.18.1 投毒事件复盘](https://developer.cloud.tencent.com/article/2809092) — Endor Labs 时间线与 11 分钟窗口。
 4. [eyeon.ai — AWS MadPot：AI 定向攻击激增 800%](https://eyeon.ai/zh/f/4381) — 348ms 选工具、12.7 分钟 94 步、工具描述投毒。
 5. [eyeon.ai — MIOU 行动：GitHub 上被木马化的 MCP 服务器](https://eyeon.ai/zh/f/4382) — 搜索投毒排名、刷量账户与机器人提交量化数据。
+6. [Cloud Security Alliance Labs — Provenance Isn't Integrity: The zotero-mcp-server Release Hijack（2026-12-15）](https://labs.cloudsecurityalliance.org/research/csa-research-note-zotero-mcp-server-release-hijack-20261215) — 第 3 节三道防线排序的直接依据：精确 pin / digest、冷却期 + 早期检测、attestation 不作为自动放行；PyPI 移除约 4 小时、GHCR 浮动标签更久。
 
 > 信任来自可复核，不是来自被信任。把这五条链接点开，自己判断本文有没有说错。

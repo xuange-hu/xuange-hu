@@ -515,6 +515,14 @@ th{background:#f0f2f5;font-size:12px;color:var(--muted)}
 tr:last-child td{border-bottom:none}
 code.inl{font:12px ui-monospace,Consolas,monospace;background:#f0f2f5;border-radius:3px;padding:1px 5px}
 .oktag{color:var(--ok);font-weight:600}.badtag{color:var(--danger);font-weight:600}
+.ladder{display:grid;gap:8px;margin-top:6px}
+.rung{display:grid;grid-template-columns:196px 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-left-width:4px;border-radius:8px;padding:9px 12px;font-size:13px}
+.rung b{font-size:13px}.rung span{color:var(--muted);font-size:12px}
+.rung.r1{border-left-color:var(--ok);background:#f4faf7}
+.rung.r2{border-left-color:var(--warn);background:#fdf8f1}
+.rung.r3{border-left-color:var(--danger);background:#fdf3f2}
+.rung a,.rung a:visited{color:#2b6cb0}
+@media(max-width:720px){.rung{grid-template-columns:1fr}}
 .steps,.boundary{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-top:26px}
 .steps h2,.boundary h2{font-size:15px;margin:0 0 10px}
 pre.code{background:var(--code);color:var(--codeink);border-radius:8px;padding:12px 14px;overflow:auto;font:12px/1.65 ui-monospace,Consolas,monospace}
@@ -581,6 +589,34 @@ def render_pin_html(target: Path, findings: list[dict[str, Any]]) -> str:
     if not cards:
         cards = '<p class="note">本次扫描没有 pincheck 结论（PIN001 / PIN002 均未命中）。</p>'
 
+    # 三道防线的可点开出处与本机 PIN001 定位：与 defense-ladder.svg 同一分级，
+    # 出处编号对应 PIN-ATTACK-STORY.md 第 7 节；链接写进生成器，不手改产物。
+    top = next((f for f in unpinned if f.get("file")), None)
+    pin_anchor = (
+        '<a class="loc" href="fixture/' + quote(str(top["file"]))
+        + '#L' + str(int(top.get("line") or 0)) + '">'
+        + _html_escape(str(top["file"]) + ":" + str(int(top.get("line") or 0))) + "</a>"
+    ) if top else '<span class="note">本次扫描无未锁命中</span>'
+    csa = "https://labs.cloudsecurityalliance.org/research/csa-research-note-zotero-mcp-server-release-hijack-20261215"
+    ladder = (
+        '<section style="margin-top:26px"><h2 style="font-size:15px">三道防线（按实际有效性排序 · 图见 '
+        '<a href="defense-ladder.svg">defense-ladder.svg</a>）</h2><div class="ladder">'
+        '<div class="rung r1"><b>① 锁精确版本 · 最有效</b><span>挡住本次全部入口：latest 自动解析、tag 被劫持、恶意版本上架。'
+        '出处 <a href="https://infrastack.ai/live/CMP-202612-clguol">[1]</a> · '
+        '<a href="https://cyberbreachnet.com/news/official-zotero-mcp-server-release-hijacked-to-deliver-malware-for-windows-and-macos">[2]</a> · '
+        '<a href="' + csa + '">[6]</a>；本机证据 ' + pin_anchor + '</span></div>'
+        '<div class="rung r2"><b>② 审启动入口 · 次有效</b><span>装饰器起后台线程、main() 里 pip 安装、embed.pkg、非厂商发布者。'
+        '挡得住「工具调用前执行」，挡不住合法作者账号被攻陷后的签名发布。'
+        '出处 <a href="https://eyeon.ai/zh/f/4382">[5]</a> · <a href="' + csa + '">[6]</a></span></div>'
+        '<div class="rung r3"><b>③ provenance / star · 不充分</b><span>有效 attestation + 6400 star 仍中招：'
+        '能证明「从哪来」，不能证明「能不能信」。出处 '
+        '<a href="https://infrastack.ai/live/CMP-202612-clguol">[1]</a> · '
+        '<a href="https://developer.cloud.tencent.com/article/2809092">[3]</a> · '
+        '<a href="https://eyeon.ai/zh/f/4381">[4]</a></span></div>'
+        '</div><p class="note">provenance 是身份证，不是体检报告。完整「挡住 / 挡不住」与出处编号见 '
+        '<a href="defense-ladder.svg">单文件 SVG</a> 与 <a href="docs/PIN-ATTACK-STORY.md">PIN-ATTACK-STORY.md §3</a>。</p></section>'
+    )
+
     verdict = (
         '<table><thead><tr><th>配置写法</th><th>判定</th><th>理由</th></tr></thead><tbody>'
         '<tr><td><code class="inl">npx -y @scope/server</code></td><td class="badtag">未锁 · PIN001</td><td>每次启动解析到最新版</td></tr>'
@@ -609,6 +645,7 @@ def render_pin_html(target: Path, findings: list[dict[str, Any]]) -> str:
         + '</div><div class="pane"><h2>客户端启动时发生了什么</h2>' + chain + "</div></div>"
         '<section><h2 style="font-size:15px">本次扫描证据（点击定位回到配置原文）</h2>' + cards + "</section>"
         '<section style="margin-top:26px"><h2 style="font-size:15px">判定口径：什么算「已锁」</h2>' + verdict + "</section>"
+        + ladder +
         '<div class="steps"><h2>3 步复现（只 clone 主页仓即可，无需四个引擎）</h2>'
         '<pre class="code">git clone -q https://github.com/xuange-hu/xuange-hu.git profile\n'
         "cd profile/demos/agent-gate\n"
