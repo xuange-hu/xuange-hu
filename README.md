@@ -75,6 +75,8 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
 
 ![agent-gate 三道防线：锁精确版本 > 审启动入口 > provenance/star](demos/agent-gate/defense-ladder.svg)
 
+![agent-gate 锁版本对照实验：改一行 PIN001 从命中变消失](demos/agent-gate/pin-lock-experiment.svg)
+
 ## 另一条主线：AI agent 供应链门禁
 
 运行时防火墙在 agent 执行时拦一次调用；**agent-gate 在 CI 里给出确定性证据**：

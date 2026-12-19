@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 708" width="920" height="708" role="img" aria-label="锁版本有效性对照实验：同一 zotero server 两份配置，唯一变量是 ==0.18.0，未锁命中 PIN001 且 exit=1，锁定后 0 条命中且 exit=0">
+<title>agent-gate · 锁版本有效性对照实验：改一行，PIN001 从命中变消失</title>
+<desc>同一 zotero server 两份配置，同一条 --pin-html 命令跑两次，唯一变量是版本约束。未锁 uvx zotero-mcp-server serve 命中 PIN001 一条 high、exit=1；加 ==0.18.0 后 0 条、exit=0。证据逐字可回查 experiment/unpinned/.mcp.json:5 与 experiment/pinned/.mcp.json:5，PIN001 定位 .mcp.json:3。真实产物与 3 步复现见 PIN-LOCK-EXPERIMENT.md。</desc>
+<rect width="920" height="708" fill="#ffffff"/>
+
+<!-- 抬头 -->
+<rect x="0" y="0" width="920" height="96" fill="#0f172a"/>
+<text x="40" y="42" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="28" font-weight="700" fill="#ffffff">改一行配置，投毒入口就消失</text>
+<text x="40" y="72" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="15" fill="#cbd5e1">同一 server · 同一条命令 · 唯一变量是版本约束 —— 不是理论建议，是两次真实扫描的对照</text>
+
+<!-- 唯一变量横幅 -->
+<rect x="40" y="104" width="840" height="28" rx="6" fill="#eef2f7"/>
+<text x="460" y="123" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="13" fill="#1a1f24">唯一变量：只在 args 里加 ==0.18.0，其余配置与命令逐字相同</text>
+
+<!-- 左列：未锁（危险） -->
+<rect x="40" y="148" width="400" height="430" rx="12" fill="#fdf2f1" stroke="#ecc9c6"/>
+<rect x="40" y="148" width="8" height="430" rx="4" fill="#b3261e"/>
+<rect x="56" y="164" width="104" height="28" rx="14" fill="#b3261e"/>
+<text x="108" y="183" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#ffffff">未锁版本</text>
+<text x="172" y="183" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="15" font-weight="700" fill="#7a1c17">复现 zotero 事件入口</text>
+<line x1="56" y1="204" x2="424" y2="204" stroke="#ecc9c6"/>
+<text x="56" y="228" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="12" font-weight="700" fill="#7a1c17">.mcp.json 配置原文（experiment/unpinned）</text>
+<rect x="56" y="238" width="368" height="52" rx="6" fill="#ffffff"/>
+<text x="66" y="258" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#1a1f24">"command": "uvx"</text>
+<text x="66" y="280" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#b3261e">"args": ["zotero-mcp-server", "serve"]</text>
+<line x1="56" y1="304" x2="424" y2="304" stroke="#ecc9c6"/>
+<text x="56" y="328" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="12" font-weight="700" fill="#7a1c17">同一条门禁命令</text>
+<rect x="56" y="338" width="368" height="52" rx="6" fill="#ffffff"/>
+<text x="66" y="358" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#1a1f24">python agent_gate.py experiment/unpinned</text>
+<text x="66" y="380" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#1a1f24">  --pin-html ... --fail-on high</text>
+<line x1="56" y1="404" x2="424" y2="404" stroke="#ecc9c6"/>
+<text x="56" y="428" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="12" font-weight="700" fill="#7a1c17">扫描结论</text>
+<text x="56" y="464" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="20" font-weight="700" fill="#b3261e">PIN001 × 1 high · unpinned_exit=1</text>
+<text x="56" y="490" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="13" fill="#4a5560">启动时解析 latest，投毒窗口内自动拉取恶意版本</text>
+<rect x="56" y="510" width="368" height="30" rx="5" fill="#f8dcda"/>
+<text x="66" y="530" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#7a1c17">PIN001 · experiment/unpinned/.mcp.json:5</text>
+
+<!-- 右列：已锁（安全） -->
+<rect x="480" y="148" width="400" height="430" rx="12" fill="#f0f8f4" stroke="#b8dcc9"/>
+<rect x="480" y="148" width="8" height="430" rx="4" fill="#0f7b4f"/>
+<rect x="496" y="164" width="104" height="28" rx="14" fill="#0f7b4f"/>
+<text x="548" y="183" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="#ffffff">已锁精确版本</text>
+<text x="612" y="183" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="15" font-weight="700" fill="#123b2c">最后一个已知干净版本</text>
+<line x1="496" y1="204" x2="864" y2="204" stroke="#cfe3d7"/>
+<text x="496" y="228" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="12" font-weight="700" fill="#123b2c">.mcp.json 配置原文（experiment/pinned）</text>
+<rect x="496" y="238" width="368" height="52" rx="6" fill="#ffffff"/>
+<text x="506" y="258" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#1a1f24">"command": "uvx"</text>
+<text x="506" y="280" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#0f7b4f">"args": ["zotero-mcp-server==0.18.0", "serve"]</text>
+<line x1="496" y1="304" x2="864" y2="304" stroke="#cfe3d7"/>
+<text x="496" y="328" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="12" font-weight="700" fill="#123b2c">同一条门禁命令</text>
+<rect x="496" y="338" width="368" height="52" rx="6" fill="#ffffff"/>
+<text x="506" y="358" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#1a1f24">python agent_gate.py experiment/pinned</text>
+<text x="506" y="380" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#1a1f24">  --pin-html ... --fail-on high</text>
+<line x1="496" y1="404" x2="864" y2="404" stroke="#cfe3d7"/>
+<text x="496" y="428" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="12" font-weight="700" fill="#123b2c">扫描结论</text>
+<text x="496" y="464" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="20" font-weight="700" fill="#0f7b4f">PIN001 × 0 · pinned_exit=0</text>
+<text x="496" y="490" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="13" fill="#4a5560">只解析到 0.18.0，名字不再静默移动</text>
+<rect x="496" y="510" width="368" height="30" rx="5" fill="#dceee4"/>
+<text x="506" y="530" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#123b2c">PIN001 · experiment/pinned/.mcp.json:5（0 命中）</text>
+
+<!-- 中间箭头 -->
+<circle cx="460" cy="360" r="18" fill="#0f172a"/>
+<path d="M452 360 L466 360 M460 352 L466 360 L460 368" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+<!-- 脚注 -->
+<rect x="40" y="602" width="840" height="90" rx="10" fill="#f4f6f8"/>
+<text x="56" y="626" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="14" font-weight="700" fill="#1a1f24">锁版本防的是「名字静默移动」，不是「已锁版本本身可信」——它把不确定性变成确定性。</text>
+<text x="56" y="648" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="12" fill="#4a5560">3 步复现 + 真实 HTML 产物 + 5 条诚实边界见 PIN-LOCK-EXPERIMENT.md · 出处：CSA 12-15 / zotero-mcp-server 0.18.1</text>
+<text x="56" y="670" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#123b2c">回查路径：PIN-LOCK-EXPERIMENT.md · PIN001 · .mcp.json:3（server 键）· 第 5 行 args 为唯一差异</text>
+</svg>
