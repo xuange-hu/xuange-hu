@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>agent-gate · 一行未锁配置，就是投毒入口</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#161a1f;--muted:#5b6572;--line:#e3e7ec;
+--danger:#b3261e;--warn:#c2530a;--ok:#1b7f5a;--code:#0f172a;--codeink:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:34px 20px 60px}
+.kicker{font:600 12px/1.4 ui-monospace,Consolas,monospace;color:var(--danger);letter-spacing:.4px;text-transform:uppercase}
+h1{font-size:30px;line-height:1.3;margin:8px 0 12px;letter-spacing:-.5px;max-width:820px}
+.lead{font-size:15px;color:var(--muted);margin:0 0 20px;max-width:820px}
+.lead b{color:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 26px}
+.metric{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.metric b{display:block;font-size:30px;line-height:1.15;color:var(--danger);font-variant-numeric:tabular-nums}
+.metric span{font-size:12px;color:var(--muted)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 26px}
+.pane{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.pane h2{font-size:14px;margin:0 0 12px}
+.pane h2 code{font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+.code{background:var(--code);border-radius:7px;padding:10px 0;overflow:auto}
+.ln{display:flex;font:12px/1.7 ui-monospace,Consolas,monospace;color:#cbd5e1}
+.ln .no{flex:0 0 34px;text-align:right;padding-right:10px;color:#64748b;user-select:none}
+.ln code{white-space:pre;color:var(--codeink)}
+.ln.hit{background:rgba(179,38,30,.28)}
+.ln.hit .no{color:#fca5a5}
+.ln.hit code{color:#fecaca;font-weight:600}
+.cap{font-size:11px;color:var(--muted);margin:10px 0 0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--danger);margin-right:5px}
+.chain{list-style:none;margin:0;padding:0}
+.chain li{position:relative;padding:8px 0 8px 30px;border-left:2px solid var(--line);margin-left:8px}
+.chain li:last-child{border-left-color:transparent}
+.chain li::before{content:"";position:absolute;left:-7px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--warn);border:2px solid var(--card)}
+.chain li b{display:block;font-size:13px}
+.chain li span{font-size:12px;color:var(--muted)}
+.chain li.bad::before{background:var(--danger)}
+.f{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--danger);border-radius:8px;padding:12px 16px;margin:10px 0}
+.f-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rule{font:600 13px ui-monospace,Consolas,monospace;color:var(--danger)}
+.src{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px}
+.loc{font:12px ui-monospace,Consolas,monospace;color:#2b6cb0}
+.ev{font:12px/1.5 ui-monospace,Consolas,monospace;background:#f4f6f8;border-radius:5px;padding:7px 9px;margin:8px 0 0;white-space:pre-wrap;word-break:break-all;color:#374151}
+.msg{color:var(--muted);margin:6px 0 0;font-size:13px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{background:#f0f2f5;font-size:12px;color:var(--muted)}
+tr:last-child td{border-bottom:none}
+code.inl{font:12px ui-monospace,Consolas,monospace;background:#f0f2f5;border-radius:3px;padding:1px 5px}
+.oktag{color:var(--ok);font-weight:600}.badtag{color:var(--danger);font-weight:600}
+.ladder{display:grid;gap:8px;margin-top:6px}
+.rung{display:grid;grid-template-columns:196px 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-left-width:4px;border-radius:8px;padding:9px 12px;font-size:13px}
+.rung b{font-size:13px}.rung span{color:var(--muted);font-size:12px}
+.rung.r1{border-left-color:var(--ok);background:#f4faf7}
+.rung.r2{border-left-color:var(--warn);background:#fdf8f1}
+.rung.r3{border-left-color:var(--danger);background:#fdf3f2}
+.rung a,.rung a:visited{color:#2b6cb0}
+@media(max-width:720px){.rung{grid-template-columns:1fr}}
+.steps,.boundary{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-top:26px}
+.steps h2,.boundary h2{font-size:15px;margin:0 0 10px}
+pre.code{background:var(--code);color:var(--codeink);border-radius:8px;padding:12px 14px;overflow:auto;font:12px/1.65 ui-monospace,Consolas,monospace}
+.note{font-size:12px;color:var(--muted)}
+.boundary ul{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:13px}
+.boundary a,.boundary a:visited{color:#2b6cb0}
+footer{margin-top:28px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:720px){.metrics{grid-template-columns:1fr}.duo{grid-template-columns:1fr}h1{font-size:24px}}
+</style></head><body><div class="wrap"><div class="kicker">agent-gate · PIN001 · 零依赖原生检查</div><h1>一行未锁的 <code class="inl">npx</code>，<br>等于把凭据交给任何拿到维护者账号的人</h1><p class="lead">你几周前批准的是<b>「这个 MCP 服务器」</b>，客户端每次启动解析的却是<b>当天该名称指向的任意版本</b>。那个恶意包带着<b>有效的 provenance attestation</b>和 6400 star——信任信号全齐，仍然中招。agent-gate 把这条隐藏风险变成 <b>file:line</b> 证据，在代码合并之前就能拦住。零第三方依赖，只读取磁盘文件。</p><div class="metrics"><div class="metric"><b>11</b><span>分钟投毒窗口（zotero 0.18.1）</span></div><div class="metric"><b>0</b><span>次用户主动安装</span></div><div class="metric"><b>0</b><span>行未锁配置（本次扫描）</span></div></div><div class="duo"><div><div class="pane"><h2>你的配置</h2><p class="note">本次未在目标目录发现含未锁版本 server 的 MCP 配置文件。</p></div></div><div class="pane"><h2>客户端启动时发生了什么</h2><ol class="chain"><li class="bad"><b>配置写的是名字，不是版本</b><span><code class="inl">npx -y @scope/server</code> 没有 <code class="inl">@1.2.3</code></span></li><li><b>客户端启动时解析到 latest</b><span>Claude Desktop / Cursor 自动拉起，无人批准新版本</span></li><li class="bad"><b>投毒版本进入 agent 进程</b><span>zotero-mcp-server 0.18.1：带有效 provenance，上传到被标记仅 11 分钟</span></li><li><b>MCP server 天生保管凭据</b><span>被攻陷时可读写你的邮件、令牌与仓库</span></li></ol></div></div><section><h2 style="font-size:15px">本次扫描证据（点击定位回到配置原文）</h2><p class="note">本次扫描没有 pincheck 结论（PIN001 / PIN002 均未命中）。</p></section><section style="margin-top:26px"><h2 style="font-size:15px">判定口径：什么算「已锁」</h2><table><thead><tr><th>配置写法</th><th>判定</th><th>理由</th></tr></thead><tbody><tr><td><code class="inl">npx -y @scope/server</code></td><td class="badtag">未锁 · PIN001</td><td>每次启动解析到最新版</td></tr><tr><td><code class="inl">uvx zotero-mcp-server</code></td><td class="badtag">未锁 · PIN001</td><td>投毒事件的真实入口</td></tr><tr><td><code class="inl">npx @scope/server@1.2.3</code></td><td class="oktag">已锁</td><td>@ 后带数字版本（取最后一个 @）</td></tr><tr><td><code class="inl">uvx tool==0.4.0</code></td><td class="oktag">已锁</td><td>== 精确版本</td></tr><tr><td>配置损坏 / 不可读</td><td class="badtag">PIN002</td><td>显式报错，不静默跳过</td></tr></tbody></table></section><section style="margin-top:26px"><h2 style="font-size:15px">三道防线（按实际有效性排序 · 图见 <a href="defense-ladder.svg">defense-ladder.svg</a>）</h2><div class="ladder"><div class="rung r1"><b>① 锁精确版本 · 最有效</b><span>挡住本次全部入口：latest 自动解析、tag 被劫持、恶意版本上架。出处 <a href="https://infrastack.ai/live/CMP-202612-clguol">[1]</a> · <a href="https://cyberbreachnet.com/news/official-zotero-mcp-server-release-hijacked-to-deliver-malware-for-windows-and-macos">[2]</a> · <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-zotero-mcp-server-release-hijack-20261215">[6]</a>；本机证据 <span class="note">本次扫描无未锁命中</span></span></div><div class="rung r2"><b>② 审启动入口 · 次有效</b><span>装饰器起后台线程、main() 里 pip 安装、embed.pkg、非厂商发布者。挡得住「工具调用前执行」，挡不住合法作者账号被攻陷后的签名发布。出处 <a href="https://eyeon.ai/zh/f/4382">[5]</a> · <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-zotero-mcp-server-release-hijack-20261215">[6]</a></span></div><div class="rung r3"><b>③ provenance / star · 不充分</b><span>有效 attestation + 6400 star 仍中招：能证明「从哪来」，不能证明「能不能信」。出处 <a href="https://infrastack.ai/live/CMP-202612-clguol">[1]</a> · <a href="https://developer.cloud.tencent.com/article/2809092">[3]</a> · <a href="https://eyeon.ai/zh/f/4381">[4]</a></span></div></div><p class="note">provenance 是身份证，不是体检报告。完整「挡住 / 挡不住」与出处编号见 <a href="defense-ladder.svg">单文件 SVG</a> 与 <a href="docs/PIN-ATTACK-STORY.md">PIN-ATTACK-STORY.md §3</a>。</p></section><div class="steps"><h2>3 步复现（只 clone 主页仓即可，无需四个引擎）</h2><pre class="code">git clone -q https://github.com/xuange-hu/xuange-hu.git profile
+cd profile/demos/agent-gate
+python agent_gate.py demo --pin-html pincheck.html</pre><p class="note">本机实测写出本文件；把 <code class="inl">demo</code> 换成任意仓库路径即可审自己的配置。确定性输出：同一输入生成同一字节，无时间戳。</p></div><div class="boundary"><h2>诚实边界</h2><ul><li>只读取 <code class="inl">.mcp.json</code> / <code class="inl">mcp.json</code> / <code class="inl">claude_desktop_config.json</code>，不执行任何命令。</li><li>基于命令与参数的字面形状判定；经封装脚本间接锁版本会漏报（报了是真风险，没报不等于绝对安全）。</li><li>事实依据（点开可核对）：<a href="https://infrastack.ai/live/CMP-202612-clguol">InfraStack 完整时间线（provenance 有效、GHCR 4 天未清）</a> · <a href="https://cyberbreachnet.com/news/official-zotero-mcp-server-release-hijacked-to-deliver-malware-for-windows-and-macos">Cyberbreachnet（StepSecurity / Socket / SafeDep 复盘）</a> · <a href="https://developer.cloud.tencent.com/article/2809092">Endor Labs 时间线（中文）</a> · <a href="https://eyeon.ai/zh/f/4382">MIOU 行动（刷量 star 与机器人提交）</a>。</li><li>为什么 provenance 不够：恶意版本带有效 attestation 与 6400 star，信任信号全齐仍中招；锁到精确版本是唯一可靠防线。深度复盘见 <a href="docs/PIN-ATTACK-STORY.md">PIN-ATTACK-STORY.md</a>。</li></ul></div><footer>agent-gate · 零第三方依赖 · 只读取磁盘文件 · 证据可复核 · 确定性输出 · MIT — xuange-hu</footer></div></body></html>

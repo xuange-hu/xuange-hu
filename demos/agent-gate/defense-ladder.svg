@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 792" width="920" height="792" role="img" aria-label="三道防线按实际有效性排序：锁精确版本最有效，审启动入口次之，provenance 与 star 不充分">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 816" width="920" height="816" role="img" aria-label="三道防线按实际有效性排序：锁精确版本最有效，审启动入口次之，provenance 与 star 不充分">
 <title>agent-gate · 三道防线：为什么只有第一道挡住了 zotero MCP 投毒</title>
 <desc>zotero-mcp-server 0.18.1 带有效 provenance attestation 与 6400 star 仍中招。按有效性排序：第一，锁精确版本，出处 1、2、6，本机证据 PIN001 定位 fixture/.mcp.json:7；第二，审启动入口，出处 5、6；第三，provenance 与 star 不充分，出处 1、2、3、4。出处编号见 PIN-ATTACK-STORY.md 第七节，逐条证据见 sample-report.txt。</desc>
-<rect width="920" height="792" fill="#ffffff"/>
+<rect width="920" height="816" fill="#ffffff"/>
 
 <!-- 抬头 -->
 <rect x="0" y="0" width="920" height="96" fill="#0f172a"/>
@@ -54,7 +54,8 @@
 <text x="126" y="677" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="12" fill="#7a1c17">出处 [1][2][3][4]</text>
 
 <!-- 脚注 -->
-<rect x="40" y="720" width="840" height="52" rx="10" fill="#f4f6f8"/>
+<rect x="40" y="720" width="840" height="76" rx="10" fill="#f4f6f8"/>
 <text x="56" y="743" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="14" font-weight="700" fill="#1a1f24">provenance 是身份证，不是体检报告；锁版本才把「今天解析到什么」变成确定。</text>
 <text x="56" y="762" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="12" fill="#4a5560">出处编号逐条见 PIN-ATTACK-STORY.md 第 7 节 · PIN001 原始字节见 sample-report.txt · 单页图证由 --pin-html 生成</text>
+<text x="56" y="781" font-family="system-ui,-apple-segoe-ui,Microsoft YaHei,sans-serif" font-size="12" fill="#4a5560">第 ① 级可复核：PIN-LOCK-EXPERIMENT.md 同一 server 两份配置，未锁命中 PIN001 / 锁 ==0.18.0 即消失</text>
 </svg>
