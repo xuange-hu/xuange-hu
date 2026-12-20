@@ -7,17 +7,19 @@
 当别人的工具在 agent 运行时拦一次调用，这里在代码合并之前给出确定性证据：
 同一行被两个独立引擎同时命中时，报告会标出互证——这是信任来自可复核，而不是来自模型判断。
 
+> **三图导航**（每张图都可点，进入索引页对应段落）：[① 攻击链](GALLERY.md#chain) · [② 三道防线](GALLERY.md#defense) · [③ 对照实验](GALLERY.md#experiment) · [3 步复现](GALLERY.md#reproduce) · [完整索引 GALLERY.md](GALLERY.md)
+
 **一张图看懂攻击链**：从 `AGENTS.md` 的远程管道执行，到提示注入、MCP 配置投毒、能力锁文件放行进程执行、`tools.js` 动态求值，最后 `pull_request_target` 带着特权令牌合并 PR head——六段每段都带规则 ID 与夹具行号，可逐条复核。
 
-![agent-gate 证据链：六段攻击链与规则 ID](evidence-chain.svg)
+[![agent-gate 证据链：六段攻击链与规则 ID（点图看三道防线）](evidence-chain.svg)](GALLERY.md#chain)
 
 **一张图看懂三道防线**：为什么带有效 provenance 与 6400 star 的恶意版本仍中招，而只有第一道挡住了它——按实际有效性排序，每级挂真实出处编号，第 ① 级另挂 `PIN001` 与 `fixture/.mcp.json:7` 定位，逐字可回查。
 
-![agent-gate 三道防线：按实际有效性排序](defense-ladder.svg)
+[![agent-gate 三道防线：按实际有效性排序（点图看对照实验）](defense-ladder.svg)](GALLERY.md#defense)
 
 **第一道不是口号，是可复核的对照实验**：同一个 `zotero` server 两份配置，唯一差异是 `==0.18.0`；同一条 `--pin-html` 命令跑两次，`PIN001` 从 1 条 high（`exit=1`）变成 0 条（`exit=0`）。一张图看懂这个反事实——左列未锁命中、右列锁定放行，配置原文 / 命令 / 退出码 / 回查路径逐字可复核：
 
-![agent-gate 锁版本对照实验：改一行 PIN001 从命中变消失](pin-lock-experiment.svg)
+[![agent-gate 锁版本对照实验：改一行 PIN001 从命中变消失（点图看 3 步复现）](pin-lock-experiment.svg)](GALLERY.md#experiment)
 
 [锁版本有效性对照实验](PIN-LOCK-EXPERIMENT.md)——3 步复现 + 真实输出 + 诚实边界，零依赖、不用四个上游引擎。
 

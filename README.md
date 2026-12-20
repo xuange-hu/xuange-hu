@@ -71,11 +71,13 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
 ```
 [仓库](https://github.com/xuange-hu/seclint) · [v0.13.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.13.0)
 
-![agent-gate 证据链：六段攻击链与规则 ID](demos/agent-gate/evidence-chain.svg)
+> **agent-gate 三图导航**（每张图可点，进入索引页对应段落）：[① 攻击链](demos/agent-gate/GALLERY.md#chain) · [② 三道防线](demos/agent-gate/GALLERY.md#defense) · [③ 对照实验](demos/agent-gate/GALLERY.md#experiment) · [3 步复现](demos/agent-gate/GALLERY.md#reproduce) · [完整索引 GALLERY.md](demos/agent-gate/GALLERY.md)
 
-![agent-gate 三道防线：锁精确版本 > 审启动入口 > provenance/star](demos/agent-gate/defense-ladder.svg)
+[![agent-gate 证据链：六段攻击链与规则 ID（点图看三道防线）](demos/agent-gate/evidence-chain.svg)](demos/agent-gate/GALLERY.md#chain)
 
-![agent-gate 锁版本对照实验：改一行 PIN001 从命中变消失](demos/agent-gate/pin-lock-experiment.svg)
+[![agent-gate 三道防线：锁精确版本 > 审启动入口 > provenance/star（点图看对照实验）](demos/agent-gate/defense-ladder.svg)](demos/agent-gate/GALLERY.md#defense)
+
+[![agent-gate 锁版本对照实验：改一行 PIN001 从命中变消失（点图看 3 步复现）](demos/agent-gate/pin-lock-experiment.svg)](demos/agent-gate/GALLERY.md#experiment)
 
 ## 另一条主线：AI agent 供应链门禁
 
