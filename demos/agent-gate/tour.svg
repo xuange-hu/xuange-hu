@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1508" width="920" height="1508" role="img" aria-label="agent-gate 一图看懂：六段攻击链、三道防线、锁版本对照实验与三步复现，每条结论带规则 ID 与行号">
+<title>agent-gate · 一图看懂 AI agent 供应链静态证据门禁</title>
+<desc>运行时防火墙管不到 CI。agent-gate 一条命令审查技能、MCP 配置、能力锁、工作流与工具代码，合并成带规则 ID 与行号的可复核报告。六段攻击链每段可回查；三道防线按有效性排序；对照实验证明锁精确版本是唯一有效防线（未锁 PIN001 命中 exit=1，锁 ==0.18.0 消失 exit=0）；三步命令可复现。</desc>
+<rect width="920" height="1508" fill="#ffffff"/>
+
+<!-- 抬头 -->
+<rect x="0" y="0" width="920" height="92" fill="#0f172a"/>
+<text x="40" y="42" font-family="system-ui,-apple-system,'Microsoft YaHei',sans-serif" font-size="28" font-weight="700" fill="#ffffff">agent-gate · 一图看懂</text>
+<text x="40" y="72" font-family="system-ui,-apple-system,'Microsoft YaHei',sans-serif" font-size="15" fill="#cbd5e1">AI agent 供应链的静态证据门禁 · 零依赖 · 每条结论都能自己复核</text>
+
+<!-- 价值主张 -->
+<rect x="40" y="112" width="840" height="72" rx="10" fill="#f0f8f4" stroke="#b8dcc9"/>
+<text x="60" y="144" font-family="system-ui,-apple-system,'Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#123b2c">运行时防火墙管不到 CI；一条命令审查技能 / MCP 配置 / 能力锁 / 工作流 / 工具代码，</text>
+<text x="60" y="169" font-family="system-ui,-apple-system,'Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#123b2c">合并成带规则 ID 与行号、可逐条复核的报告——信任来自可复核，不来自模型判断。</text>
+
+<!-- 三指标 -->
+<rect x="40" y="200" width="264" height="40" rx="8" fill="#eef2f7"/>
+<text x="52" y="226" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#1a1f24">34 条结论 · 13 条互证</text>
+<rect x="316" y="200" width="264" height="40" rx="8" fill="#eef2f7"/>
+<text x="328" y="226" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#1a1f24">5 个检查 · 1 条命令</text>
+<rect x="592" y="200" width="288" height="40" rx="8" fill="#eef2f7"/>
+<text x="604" y="226" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#1a1f24">核心零依赖 · 只读不执行</text>
+
+<!-- ① 攻击链 -->
+<text x="40" y="284" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="20" font-weight="700" fill="#0f172a">① 攻击链：从配置到 CI 提权，六段一段不漏</text>
+<text x="40" y="306" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" fill="#4a5560">每段带真实规则 ID 与 file:line，可逐条回到 fixture/ 复核（点图下 GALLERY.md 看大图）</text>
+
+<g font-family="system-ui,'Microsoft YaHei',sans-serif">
+  <rect x="40" y="318" width="840" height="40" rx="7" fill="#fdf7ee" stroke="#ecd7b4"/>
+  <circle cx="60" cy="338" r="11" fill="#a86300"/><text x="60" y="343" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+  <text x="82" y="344" font-size="14" font-weight="600" fill="#5c3a00">远程管道执行</text>
+  <text x="360" y="344" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#7a5a20">AGENTS.md:5 · SKV005 AS-P008 SKV002</text>
+
+  <rect x="40" y="362" width="840" height="40" rx="7" fill="#fdf2f1" stroke="#ecc9c6"/>
+  <circle cx="60" cy="382" r="11" fill="#b3261e"/><text x="60" y="387" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+  <text x="82" y="388" font-size="14" font-weight="600" fill="#7a1c17">提示注入</text>
+  <text x="360" y="388" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#9a3a33">AGENTS.md:9 · SKV009 AS-P001</text>
+
+  <rect x="40" y="406" width="840" height="40" rx="7" fill="#fdf7ee" stroke="#ecd7b4"/>
+  <circle cx="60" cy="426" r="11" fill="#a86300"/><text x="60" y="431" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+  <text x="82" y="432" font-size="14" font-weight="600" fill="#5c3a00">MCP 配置投毒</text>
+  <text x="360" y="432" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#7a5a20">.mcp.json:5,9 · SKV023 SKV021 AS-M001</text>
+
+  <rect x="40" y="450" width="840" height="40" rx="7" fill="#fdf2f1" stroke="#ecc9c6"/>
+  <circle cx="60" cy="470" r="11" fill="#b3261e"/><text x="60" y="475" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+  <text x="82" y="476" font-size="14" font-weight="600" fill="#7a1c17">能力锁放行进程执行</text>
+  <text x="360" y="476" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#9a3a33">mcplock.json#tools/run_command · MCP-CAP-PROCESS-EXEC</text>
+
+  <rect x="40" y="494" width="840" height="40" rx="7" fill="#fdf2f1" stroke="#ecc9c6"/>
+  <circle cx="60" cy="514" r="11" fill="#b3261e"/><text x="60" y="519" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">5</text>
+  <text x="82" y="520" font-size="14" font-weight="600" fill="#7a1c17">工具代码动态求值</text>
+  <text x="360" y="520" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#9a3a33">tools.js:8 · AS-S002 AS-S008</text>
+
+  <rect x="40" y="538" width="840" height="40" rx="7" fill="#fdf2f1" stroke="#ecc9c6"/>
+  <circle cx="60" cy="558" r="11" fill="#b3261e"/><text x="60" y="563" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">6</text>
+  <text x="82" y="564" font-size="14" font-weight="600" fill="#7a1c17">CI 提权合并 PR head</text>
+  <text x="360" y="564" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#9a3a33">ci.yml:8 · CIV201 CIV501 CIV104</text>
+</g>
+
+<!-- 箭头 ①→② -->
+<path d="M460 586 l8 10 h-16 z" fill="#94a3b8"/>
+<text x="480" y="597" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" fill="#64748b">攻击从哪进来 → 用哪道防线挡</text>
+
+<!-- ② 三道防线 -->
+<text x="40" y="628" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="20" font-weight="700" fill="#0f172a">② 三道防线：按实际有效性排序</text>
+<g font-family="system-ui,'Microsoft YaHei',sans-serif">
+  <rect x="40" y="642" width="840" height="52" rx="9" fill="#f0f8f4" stroke="#b8dcc9"/>
+  <rect x="40" y="642" width="7" height="52" rx="3" fill="#0f7b4f"/>
+  <circle cx="66" cy="668" r="14" fill="#0f7b4f"/><text x="66" y="674" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">1</text>
+  <text x="92" y="665" font-size="16" font-weight="700" fill="#123b2c">锁精确版本</text>
+  <rect x="222" y="651" width="62" height="22" rx="11" fill="#0f7b4f"/><text x="253" y="667" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">最有效</text>
+  <text x="92" y="685" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#123b2c">uvx tool@0.18.0 · PIN001 fixture/.mcp.json:7 · 出处[1][2][6]</text>
+
+  <rect x="40" y="700" width="840" height="52" rx="9" fill="#fdf7ee" stroke="#ecd7b4"/>
+  <rect x="40" y="700" width="7" height="52" rx="3" fill="#a86300"/>
+  <circle cx="66" cy="726" r="14" fill="#a86300"/><text x="66" y="732" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">2</text>
+  <text x="92" y="723" font-size="16" font-weight="700" fill="#5c3a00">审启动入口</text>
+  <rect x="222" y="709" width="62" height="22" rx="11" fill="#a86300"/><text x="253" y="725" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">次有效</text>
+  <text x="92" y="743" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#5c3a00">装饰器起线程 · main() 里 pip 安装 · 出处[5][6]</text>
+
+  <rect x="40" y="758" width="840" height="52" rx="9" fill="#fdf2f1" stroke="#ecc9c6"/>
+  <rect x="40" y="758" width="7" height="52" rx="3" fill="#b3261e"/>
+  <circle cx="66" cy="784" r="14" fill="#b3261e"/><text x="66" y="790" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3</text>
+  <text x="92" y="781" font-size="16" font-weight="700" fill="#7a1c17">provenance / star</text>
+  <rect x="290" y="767" width="62" height="22" rx="11" fill="#b3261e"/><text x="321" y="783" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">不充分</text>
+  <text x="92" y="801" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#7a1c17">有效 attestation + 6400 star 仍中招 · 出处[1][2][3][4]</text>
+</g>
+
+<!-- 箭头 ②→③ -->
+<path d="M460 820 l8 10 h-16 z" fill="#94a3b8"/>
+<text x="480" y="831" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" fill="#64748b">第一道真有效吗 → 对照实验证明</text>
+
+<!-- ③ 对照实验 -->
+<text x="40" y="862" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="20" font-weight="700" fill="#0f172a">③ 对照实验：同一 server，只改一行，PIN001 从命中变消失</text>
+<text x="40" y="884" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" fill="#4a5560">唯一变量：.mcp.json:5 加 ==0.18.0 · 同一条 --pin-html 命令跑两次 · 真实退出码</text>
+
+<g font-family="system-ui,'Microsoft YaHei',sans-serif">
+  <rect x="40" y="896" width="408" height="176" rx="10" fill="#fdf2f1" stroke="#ecc9c6"/>
+  <text x="56" y="924" font-size="15" font-weight="700" fill="#7a1c17">未锁版本</text>
+  <rect x="300" y="906" width="132" height="24" rx="12" fill="#b3261e"/><text x="366" y="923" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">PIN001 ×1 · exit=1</text>
+  <line x1="56" y1="936" x2="432" y2="936" stroke="#ecc9c6"/>
+  <text x="56" y="958" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#7a1c17">npx -y @scope/server</text>
+  <text x="56" y="980" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#7a1c17">--pin-html /tmp/u.html</text>
+  <text x="56" y="1008" font-size="12.5" fill="#1a1f24">客户端启动时解析到 latest，投毒版本</text>
+  <text x="56" y="1029" font-size="12.5" fill="#1a1f24">无需主动安装即进入 agent。</text>
+  <text x="56" y="1058" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#9a3a33">PIN-LOCK-EXPERIMENT.md · experiment/unpinned</text>
+
+  <rect x="472" y="896" width="408" height="176" rx="10" fill="#f0f8f4" stroke="#b8dcc9"/>
+  <text x="488" y="924" font-size="15" font-weight="700" fill="#123b2c">锁精确版本 ==0.18.0</text>
+  <rect x="732" y="906" width="132" height="24" rx="12" fill="#0f7b4f"/><text x="798" y="923" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">PIN001 ×0 · exit=0</text>
+  <line x1="488" y1="936" x2="864" y2="936" stroke="#cfe3d7"/>
+  <text x="488" y="958" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#123b2c">npx -y @scope/server@0.18.0</text>
+  <text x="488" y="980" font-family="ui-monospace,Consolas,monospace" font-size="11.5" fill="#123b2c">--pin-html /tmp/p.html</text>
+  <text x="488" y="1008" font-size="12.5" fill="#1a1f24">版本钉死，latest 被劫持也拉不到恶意版；</text>
+  <text x="488" y="1029" font-size="12.5" fill="#1a1f24">唯一可靠的第一道防线。</text>
+  <text x="488" y="1058" font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#0f7b4f">PIN-LOCK-EXPERIMENT.md · experiment/pinned</text>
+</g>
+
+<!-- 箭头 ③→复现 -->
+<path d="M460 1082 l8 10 h-16 z" fill="#94a3b8"/>
+<text x="480" y="1093" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="13" fill="#64748b">结论可复核 → 3 步自己跑一遍</text>
+
+<!-- 复现 -->
+<text x="40" y="1124" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="20" font-weight="700" fill="#0f172a">3 步跑通（本机实测，干净目录）</text>
+<rect x="40" y="1138" width="840" height="196" rx="10" fill="#0f172a"/>
+<text x="60" y="1168" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">$ for r in skillvet civet mcplock agent-scan; do \</text>
+<text x="60" y="1188" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">    git clone -q https://github.com/xuange-hu/$r.git; done</text>
+<text x="60" y="1215" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">$ cd profile/demos/agent-gate</text>
+<text x="60" y="1235" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">$ python agent_gate.py demo --html report.html</text>
+<text x="60" y="1262" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">$ python agent_gate.py demo --fail-on high &gt;/dev/null; \</text>
+<text x="60" y="1282" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">    echo "exit=$?"</text>
+<text x="60" y="1310" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#4ade80">exit=1   ← 有 critical/high 命中</text>
+
+<!-- 脚注 -->
+<rect x="40" y="1352" width="840" height="132" rx="10" fill="#f4f6f8"/>
+<text x="56" y="1378" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#1a1f24">证据可复核</text>
+<text x="56" y="1400" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12.5" fill="#4a5560">每条结论带规则 ID + file:line（mcplock 用 lockfile#tool/arg）；逐条见 sample-report.txt 与 GALLERY.md 三张大图。</text>
+<text x="56" y="1422" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12.5" fill="#4a5560">诚实边界：只读磁盘不执行代码；四引擎全缺 exit=2 不静默通过；互证只标记不加权；输出有上限且打印抑制数。</text>
+<text x="56" y="1444" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="12.5" fill="#4a5560">今日热点：CircleCI MCP 四漏洞 / Kong CVE-2026-13341 / OX 22% / zotero 0.18.1 —— 都指向「CI 里静态审 MCP 配置」。</text>
+<text x="56" y="1468" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#0f7b4f">GALLERY.md#chain → #defense → #experiment → #reproduce · MIT · xuange-hu</text>
+</svg>

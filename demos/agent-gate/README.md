@@ -7,6 +7,10 @@
 当别人的工具在 agent 运行时拦一次调用，这里在代码合并之前给出确定性证据：
 同一行被两个独立引擎同时命中时，报告会标出互证——这是信任来自可复核，而不是来自模型判断。
 
+**一图看懂（30 秒）**：攻击链六段 → 三道防线 → 锁版本对照实验 → 3 步复现，每条结论带规则 ID 与 `file:line`，点图进入下方索引页：
+
+[![agent-gate 一图看懂：攻击链 / 三道防线 / 对照实验 / 3 步复现](tour.svg)](GALLERY.md)
+
 > **三图导航**（每张图都可点，进入索引页对应段落）：[① 攻击链](GALLERY.md#chain) · [② 三道防线](GALLERY.md#defense) · [③ 对照实验](GALLERY.md#experiment) · [3 步复现](GALLERY.md#reproduce) · [完整索引 GALLERY.md](GALLERY.md)
 
 **一张图看懂攻击链**：从 `AGENTS.md` 的远程管道执行，到提示注入、MCP 配置投毒、能力锁文件放行进程执行、`tools.js` 动态求值，最后 `pull_request_target` 带着特权令牌合并 PR head——六段每段都带规则 ID 与夹具行号，可逐条复核。

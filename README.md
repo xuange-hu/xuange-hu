@@ -71,6 +71,10 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
 ```
 [仓库](https://github.com/xuange-hu/seclint) · [v0.13.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.13.0)
 
+> **agent-gate 一图看懂（30 秒）**：攻击链六段 → 三道防线 → 锁版本对照实验 → 3 步复现，一图读完整条攻防叙事。点图进入索引页逐张大图复核：
+>
+> [![agent-gate 一图看懂：攻击链 / 三道防线 / 对照实验 / 3 步复现](demos/agent-gate/tour.svg)](demos/agent-gate/GALLERY.md)
+
 > **agent-gate 三图导航**（每张图可点，进入索引页对应段落）：[① 攻击链](demos/agent-gate/GALLERY.md#chain) · [② 三道防线](demos/agent-gate/GALLERY.md#defense) · [③ 对照实验](demos/agent-gate/GALLERY.md#experiment) · [3 步复现](demos/agent-gate/GALLERY.md#reproduce) · [完整索引 GALLERY.md](demos/agent-gate/GALLERY.md)
 
 [![agent-gate 证据链：六段攻击链与规则 ID（点图看三道防线）](demos/agent-gate/evidence-chain.svg)](demos/agent-gate/GALLERY.md#chain)
