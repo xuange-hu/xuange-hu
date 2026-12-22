@@ -11,7 +11,7 @@
 
 [![agent-gate 一图看懂：攻击链 / 三道防线 / 对照实验 / 3 步复现](tour.svg)](GALLERY.md)
 
-> **三图导航**（每张图都可点，进入索引页对应段落）：[① 攻击链](GALLERY.md#chain) · [② 三道防线](GALLERY.md#defense) · [③ 对照实验](GALLERY.md#experiment) · [3 步复现](GALLERY.md#reproduce) · [完整索引 GALLERY.md](GALLERY.md)
+> **三图导航**（每张图都可点，进入索引页对应段落）：[① 攻击链](GALLERY.md#chain) · [② 三道防线](GALLERY.md#defense) · [③ 对照实验](GALLERY.md#experiment) · [3 步复现](GALLERY.md#reproduce) · [完整索引 GALLERY.md](GALLERY.md) · **[English 60-second tour](docs/ONE-MINUTE-TOUR.md)**
 
 **一张图看懂攻击链**：从 `AGENTS.md` 的远程管道执行，到提示注入、MCP 配置投毒、能力锁文件放行进程执行、`tools.js` 动态求值，最后 `pull_request_target` 带着特权令牌合并 PR head——六段每段都带规则 ID 与夹具行号，可逐条复核。
 
@@ -27,7 +27,7 @@
 
 [锁版本有效性对照实验](PIN-LOCK-EXPERIMENT.md)——3 步复现 + 真实输出 + 诚实边界，零依赖、不用四个上游引擎。
 
-**先看结论**：[一行未锁配置 = 投毒入口（单页图证，30 秒看懂）](pincheck.html) · [锁版本对照实验图证（改一行 PIN001 消失，上图）](pin-lock-experiment.svg) · [锁版本有效性对照实验（改一行 PIN001 消失）](PIN-LOCK-EXPERIMENT.md) · [为什么 provenance 有效仍中招（zotero 事件深度复盘 + 可点开出处 + 三道防线）](docs/PIN-ATTACK-STORY.md) · [MCP 未锁版本：投毒的真正入口（当日热点实战）](PIN-UNPINNED.md) · [真实扫描实录（扫 7 个公开仓库）](REAL-SCAN.md) · [单文件 HTML 报告（四引擎合并，可点回夹具行号）](report.html) · [为什么需要合并门禁（中文技术短文）](docs/WHY-CI-GATE.md) · [夹具原始输出](sample-report.txt) · [真实仓库原始输出](sample-real-report.txt)
+**先看结论**：**[English 60-second tour（给陌生人的 60 秒英文导览：一句话主张 + 三图 + 3 步复现 + 6 条出处）](docs/ONE-MINUTE-TOUR.md)** · [一行未锁配置 = 投毒入口（单页图证，30 秒看懂）](pincheck.html) · [锁版本对照实验图证（改一行 PIN001 消失，上图）](pin-lock-experiment.svg) · [锁版本有效性对照实验（改一行 PIN001 消失）](PIN-LOCK-EXPERIMENT.md) · [为什么 provenance 有效仍中招（zotero 事件深度复盘 + 可点开出处 + 三道防线）](docs/PIN-ATTACK-STORY.md) · [MCP 未锁版本：投毒的真正入口（当日热点实战）](PIN-UNPINNED.md) · [真实扫描实录（扫 7 个公开仓库）](REAL-SCAN.md) · [单文件 HTML 报告（四引擎合并，可点回夹具行号）](report.html) · [为什么需要合并门禁（中文技术短文）](docs/WHY-CI-GATE.md) · [夹具原始输出](sample-report.txt) · [真实仓库原始输出](sample-real-report.txt)
 
 **只看一件事**：[pincheck.html](pincheck.html) 是一张自包含单页——把 `.mcp.json:7` 那行未锁的 `npx` 高亮出来，右边是「名字 → latest → 投毒 → 凭据」四步链，点证据卡直接跳回配置原文。零第三方依赖，`python agent_gate.py demo --pin-html pincheck.html` 由真实扫描生成，不是手写静态页。它与四引擎完全解耦：只 clone 本仓也能跑。
 

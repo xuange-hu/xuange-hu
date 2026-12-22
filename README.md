@@ -75,7 +75,7 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
 >
 > [![agent-gate 一图看懂：攻击链 / 三道防线 / 对照实验 / 3 步复现](demos/agent-gate/tour.svg)](demos/agent-gate/GALLERY.md)
 
-> **agent-gate 三图导航**（每张图可点，进入索引页对应段落）：[① 攻击链](demos/agent-gate/GALLERY.md#chain) · [② 三道防线](demos/agent-gate/GALLERY.md#defense) · [③ 对照实验](demos/agent-gate/GALLERY.md#experiment) · [3 步复现](demos/agent-gate/GALLERY.md#reproduce) · [完整索引 GALLERY.md](demos/agent-gate/GALLERY.md)
+> **agent-gate 三图导航**（每张图可点，进入索引页对应段落）：[① 攻击链](demos/agent-gate/GALLERY.md#chain) · [② 三道防线](demos/agent-gate/GALLERY.md#defense) · [③ 对照实验](demos/agent-gate/GALLERY.md#experiment) · [3 步复现](demos/agent-gate/GALLERY.md#reproduce) · [完整索引 GALLERY.md](demos/agent-gate/GALLERY.md) · **[English 60-second tour](demos/agent-gate/docs/ONE-MINUTE-TOUR.md)**
 
 [![agent-gate 证据链：六段攻击链与规则 ID（点图看三道防线）](demos/agent-gate/evidence-chain.svg)](demos/agent-gate/GALLERY.md#chain)
 
@@ -95,7 +95,7 @@ skillvet（技能 / MCP 配置）+ civet（工作流）+ mcplock（能力锁文�
 
 **当日热点实战**：[为什么 provenance 有效仍中招（zotero 深度复盘 + 6 条可点出处 + 三道防线排序）](demos/agent-gate/docs/PIN-ATTACK-STORY.md) · [一行未锁配置 = 投毒入口（单页图证，30 秒看懂）](demos/agent-gate/pincheck.html) · [锁版本有效性对照实验（同一 server 改一行，PIN001 从命中变消失）](demos/agent-gate/PIN-LOCK-EXPERIMENT.md) · [MCP 未锁版本：投毒的真正入口（zotero 事件复盘 + 3 步复现）](demos/agent-gate/PIN-UNPINNED.md)。恶意版本带有效 provenance attestation 与 6400 star——信任信号全齐仍中招；唯一可靠防线是锁到精确版本，且这条结论有对照实验：`unpinned_exit=1` / `pinned_exit=0`。
 
-[先看单页图证：`pincheck.html`](demos/agent-gate/pincheck.html) · [四引擎合并 HTML 报告（点回夹具行号）](demos/agent-gate/report.html) · [中文技术短文：为什么需要合并门禁](demos/agent-gate/docs/WHY-CI-GATE.md) · [3 步跑通的 demo](demos/agent-gate/README.md) · [真实扫描实录](demos/agent-gate/REAL-SCAN.md) · [原始输出样本](demos/agent-gate/sample-report.txt)
+**[English 60-second tour（给陌生人的 60 秒英文导览）](demos/agent-gate/docs/ONE-MINUTE-TOUR.md)** · [先看单页图证：`pincheck.html`](demos/agent-gate/pincheck.html) · [四引擎合并 HTML 报告（点回夹具行号）](demos/agent-gate/report.html) · [中文技术短文：为什么需要合并门禁](demos/agent-gate/docs/WHY-CI-GATE.md) · [3 步跑通的 demo](demos/agent-gate/README.md) · [真实扫描实录](demos/agent-gate/REAL-SCAN.md) · [原始输出样本](demos/agent-gate/sample-report.txt)
 
 ```text
 引擎: skillvet=14 · civet=7 · mcplock=5 · agent-scan=7 · pincheck=1
