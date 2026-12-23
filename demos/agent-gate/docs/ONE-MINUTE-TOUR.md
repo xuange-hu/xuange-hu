@@ -6,7 +6,7 @@
 
 ## The pictures (30 seconds)
 
-- **[The whole story in one image](../tour.svg)** — six attack stages → three defenses → a controlled experiment → 3-step reproduction, all tied to real rule IDs and line numbers.
+- **[The whole story in one image (English)](../tour-en.svg)** — six attack stages → three defenses → a controlled experiment → 3-step reproduction, all tied to real rule IDs and line numbers. Click the image to stay on this page; the [Chinese overview](../tour.svg) and [full-size diagram gallery](../GALLERY.md) are one click away.
 - **[① Attack chain](../evidence-chain.svg)** — `AGENTS.md:9` remote pipe → prompt injection → `.mcp.json` poisoning → `mcplock.json#tools/run_command` → `tools.js:8` dynamic eval → `pull_request_target` privilege escalation; every stage carries its rule ID and fixture line.
 - **[② Three defenses](../defense-ladder.svg)** — ranked by what actually stopped the `zotero-mcp-server` 0.18.1 hijack: pin exact version > audit startup entry > provenance/stars (insufficient, despite valid attestation).
 - **[③ Controlled experiment](../pin-lock-experiment.svg)** — same `zotero` server, two configs, one variable (`==0.18.0`), same command: `PIN001` goes from 1 high finding (`exit=1`) to 0 (`exit=0`).

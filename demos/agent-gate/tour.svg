@@ -125,11 +125,12 @@
 <rect x="40" y="1138" width="840" height="196" rx="10" fill="#0f172a"/>
 <text x="60" y="1168" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">$ for r in skillvet civet mcplock agent-scan; do \</text>
 <text x="60" y="1188" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">    git clone -q https://github.com/xuange-hu/$r.git; done</text>
-<text x="60" y="1215" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">$ cd profile/demos/agent-gate</text>
-<text x="60" y="1235" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">$ python agent_gate.py demo --html report.html</text>
-<text x="60" y="1262" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">$ python agent_gate.py demo --fail-on high &gt;/dev/null; \</text>
-<text x="60" y="1282" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">    echo "exit=$?"</text>
-<text x="60" y="1310" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#4ade80">exit=1   ← 有 critical/high 命中</text>
+<text x="60" y="1208" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">$ git clone -q https://github.com/xuange-hu/xuange-hu.git profile</text>
+<text x="60" y="1232" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">$ cd profile/demos/agent-gate</text>
+<text x="60" y="1252" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">$ python agent_gate.py demo --html report.html</text>
+<text x="60" y="1276" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">$ python agent_gate.py demo --fail-on high &gt;/dev/null; \</text>
+<text x="60" y="1296" font-family="ui-monospace,Consolas,monospace" font-size="13" fill="#e2e8f0">    echo "exit=$?"</text>
+<text x="60" y="1320" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#4ade80">exit=1   ← 有 critical/high 命中</text>
 
 <!-- 脚注 -->
 <rect x="40" y="1352" width="840" height="132" rx="10" fill="#f4f6f8"/>
