@@ -25,7 +25,7 @@ python3 seclint.pyz scan .
 
 ```text
 $ seclint scan .
-seclint 0.13.0 · 10 engines · 8 files considered · 10 matched
+seclint 0.13.1 · 10 engines · 8 files considered · 10 matched
   secrets    3 files   4 findings   compose 1 files  8 findings
   dockerfile 1 files   6 findings   env     1 files  5 findings
   container  2 files  10 findings   tls     1 files  4 findings
@@ -69,7 +69,7 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
     fail-on: error
     upload-sarif: "true"
 ```
-[仓库](https://github.com/xuange-hu/seclint) · [v0.13.0 发布说明](https://github.com/xuange-hu/seclint/releases/tag/v0.13.0)
+[仓库](https://github.com/xuange-hu/seclint) · [v0.13.1](https://github.com/xuange-hu/seclint)
 
 > **agent-gate 一图看懂（30 秒）**：攻击链六段 → 三道防线 → 锁版本对照实验 → 3 步复现，一图读完整条攻防叙事。点图进入索引页逐张大图复核：
 >
@@ -260,4 +260,89 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 - 方向：汽车安全 CTF（UDS/CAN/V2X/ECU 固件）、AI agent 安全、供应链安全、Android 移动端
 - 装备：Kali + 水星 MW150US V4.0（RTL8188CUS，可监听抓包、不支持注入）
 
-<sub>最后更新：2026-12-14 · 63 个公开仓库（另有 6 个私有）</sub>
+
+<details>
+<summary><b>安全舰队：76 个零依赖审计器（2026-12，每仓 v1 tag 已打）</b></summary>
+
+> 全部零依赖、text/json 双出口、README 示例输出为实跑生成；统一装法：`pip install "<name> @ git+https://github.com/xuange-hu/<name>@v1"`。
+
+- [algoswap](https://github.com/xuange-hu/algoswap) — crypto-agility and algorithm hardcoding auditor — 零依赖 · 证据式输出
+- [approvalgap](https://github.com/xuange-hu/approvalgap) — agent high-risk action approval gap detector — 零依赖 · 证据式输出
+- [aspathlens](https://github.com/xuange-hu/aspathlens) — BGP route policy anomaly detector — 零依赖 · 证据式输出
+- [authchain](https://github.com/xuange-hu/authchain) — delegated authorization-chain integrity detector — 零依赖 · 证据式输出
+- [badgebond](https://github.com/xuange-hu/badgebond) — README badge count vs collected test count bond — 零依赖 · 证据式输出
+- [breakout](https://github.com/xuange-hu/breakout) — agent sandbox escape trace detector — 零依赖 · 证据式输出
+- [buildsecret](https://github.com/xuange-hu/buildsecret) — CI build-time secret injection timing auditor — 零依赖 · 证据式输出
+- [cbomdiff](https://github.com/xuange-hu/cbomdiff) — cryptographic bill-of-materials regression detector — 零依赖 · 证据式输出
+- [certclock](https://github.com/xuange-hu/certclock) — PQC certificate migration deadline auditor — 零依赖 · 证据式输出
+- [citeguard](https://github.com/xuange-hu/citeguard) — RAG citation grounding verifier — 零依赖 · 证据式输出
+- [credplane](https://github.com/xuange-hu/credplane) — credential-scope × egress-sink intersection auditor — 零依赖 · 证据式输出
+- [cryptoinv](https://github.com/xuange-hu/cryptoinv) — crypto inventory with harvest-now risk grading — 零依赖 · 证据式输出
+- [dataleakscan](https://github.com/xuange-hu/dataleakscan) — training-data PII and secret residue scanner — 零依赖 · 证据式输出
+- [dataproof](https://github.com/xuange-hu/dataproof) — Training-data provenance and license lineage verifier — 零依赖 · 证据式输出
+- [dbcshadow](https://github.com/xuange-hu/dbcshadow) — DBC message-id shadow conflict detector — 零依赖 · 证据式输出
+- [deferredhook](https://github.com/xuange-hu/deferredhook) — deferred tool-result round-trip trust detector — 零依赖 · 证据式输出
+- [depconfuse](https://github.com/xuange-hu/depconfuse) — dependency name confusion and typosquat detector — 零依赖 · 证据式输出
+- [domainbind](https://github.com/xuange-hu/domainbind) — credential domain binding enforcement auditor — 零依赖 · 证据式输出
+- [drillproof](https://github.com/xuange-hu/drillproof) — backup restore drill verifier — 零依赖 · 证据式输出
+- [eastwest](https://github.com/xuange-hu/eastwest) — east-west segmentation over-permissiveness auditor — 零依赖 · 证据式输出
+- [egressledger](https://github.com/xuange-hu/egressledger) — agent network egress ledger and allowlist diff — 零依赖 · 证据式输出
+- [flagward](https://github.com/xuange-hu/flagward) — Feature flag lifecycle and safety auditor — 零依赖 · 证据式输出
+- [flakehunt](https://github.com/xuange-hu/flakehunt) — Flaky test quarantine and CI cost governor — 零依赖 · 证据式输出
+- [gatecheck](https://github.com/xuange-hu/gatecheck) — CI security gate effectiveness auditor — 零依赖 · 证据式输出
+- [graphqlshield](https://github.com/xuange-hu/graphqlshield) — GraphQL query depth/cost guard — 零依赖 · 证据式输出
+- [harvest](https://github.com/xuange-hu/harvest) — harvest-now-decrypt-later risk matrix — 零依赖 · 证据式输出
+- [hookplane](https://github.com/xuange-hu/hookplane) — editor hook auto-loader detector (Claude Code / Cursor) — 零依赖 · 证据式输出
+- [hybridkex](https://github.com/xuange-hu/hybridkex) — hybrid post-quantum key exchange coverage auditor — 零依赖 · 证据式输出
+- [instrinject](https://github.com/xuange-hu/instrinject) — AI coding-agent instruction file injection detector — 零依赖 · 证据式输出
+- [isolationgap](https://github.com/xuange-hu/isolationgap) — tenant isolation boundary auditor — 零依赖 · 证据式输出
+- [killmap](https://github.com/xuange-hu/killmap) — agent tool kill-switch coverage proof — 零依赖 · 证据式输出
+- [kitdrift](https://github.com/xuange-hu/kitdrift) — third-party agent-kit update poisoning detector — 零依赖 · 证据式输出
+- [lockdrift](https://github.com/xuange-hu/lockdrift) — lockfile vs manifest dependency drift auditor (two inputs) — 零依赖 · 证据式输出
+- [logxray](https://github.com/xuange-hu/logxray) — log redaction forensics — 零依赖 · 证据式输出
+- [metabreach](https://github.com/xuange-hu/metabreach) — cloud metadata SSRF encoding-bypass detector — 零依赖 · 证据式输出
+- [minutesla](https://github.com/xuange-hu/minutesla) — minute-scale containment SLA auditor — 零依赖 · 证据式输出
+- [modelvet](https://github.com/xuange-hu/modelvet) — AI model artifact supply-chain scanner — 零依赖 · 证据式输出
+- [obsgap](https://github.com/xuange-hu/obsgap) — agent observability coverage gap detector — 零依赖 · 证据式输出
+- [orphankey](https://github.com/xuange-hu/orphankey) — orphan key and stale revocation detector — 零依赖 · 证据式输出
+- [pathproof](https://github.com/xuange-hu/pathproof) — Network reachability proof engine — 零依赖 · 证据式输出
+- [permratchet](https://github.com/xuange-hu/permratchet) — CI token permission ratchet regression detector — 零依赖 · 证据式输出
+- [pinsentry](https://github.com/xuange-hu/pinsentry) — unpinned dependency and action reference sentinel — 零依赖 · 证据式输出
+- [pivotpath](https://github.com/xuange-hu/pivotpath) — shortest credential lateral-movement path finder — 零依赖 · 证据式输出
+- [protoworm](https://github.com/xuange-hu/protoworm) — prototype-pollution property-name detector (CVE-2026-103934) — 零依赖 · 证据式输出
+- [quotasift](https://github.com/xuange-hu/quotasift) — API quota and rate-limit fairness verifier — 零依赖 · 证据式输出
+- [recursecap](https://github.com/xuange-hu/recursecap) — recursion depth cap auditor — 零依赖 · 证据式输出
+- [redline](https://github.com/xuange-hu/redline) — prompt safety regression detector — 零依赖 · 证据式输出
+- [reprogap](https://github.com/xuange-hu/reprogap) — reproducible build anti-pattern auditor — 零依赖 · 证据式输出
+- [retentionmap](https://github.com/xuange-hu/retentionmap) — cross-system retention policy consistency auditor — 零依赖 · 证据式输出
+- [rolegap](https://github.com/xuange-hu/rolegap) — missing-authorization (CWE-862) endpoint detector — 零依赖 · 证据式输出
+- [rotary](https://github.com/xuange-hu/rotary) — Credential rotation proof engine — 零依赖 · 证据式输出
+- [sandboxdrift](https://github.com/xuange-hu/sandboxdrift) — sandbox protection-mechanism failure detector — 零依赖 · 证据式输出
+- [schemeshift](https://github.com/xuange-hu/schemeshift) — non-HTTP URL scheme allowlist bypass detector — 零依赖 · 证据式输出
+- [scopecreep](https://github.com/xuange-hu/scopecreep) — OAuth/API permission scope creep analyzer — 零依赖 · 证据式输出
+- [seedkeytrace](https://github.com/xuange-hu/seedkeytrace) — UDS seed-key algorithm family identifier from traces — 零依赖 · 证据式输出
+- [sessionfix](https://github.com/xuange-hu/sessionfix) — agent session tenant isolation breach detector — 零依赖 · 证据式输出
+- [shadowapi](https://github.com/xuange-hu/shadowapi) — Shadow API discovery from traffic vs declared spec — 零依赖 · 证据式输出
+- [sigcover](https://github.com/xuange-hu/sigcover) — release artifact signature coverage auditor — 零依赖 · 证据式输出
+- [spfchain](https://github.com/xuange-hu/spfchain) — SPF/DKIM/DMARC chain verifier — 零依赖 · 证据式输出
+- [templatetrap](https://github.com/xuange-hu/templatetrap) — LLM chat-template hidden instruction scanner — 零依赖 · 证据式输出
+- [tenantbind](https://github.com/xuange-hu/tenantbind) — cross-tenant binding / missing ownership detector — 零依赖 · 证据式输出
+- [testdrop](https://github.com/xuange-hu/testdrop) — AI-generated PR test deletion and skip detector — 零依赖 · 证据式输出
+- [tokenledger](https://github.com/xuange-hu/tokenledger) — LLM agent token/cost governance ledger — 零依赖 · 证据式输出
+- [tokenscope](https://github.com/xuange-hu/tokenscope) — credential scope and lifetime risk matrix — 零依赖 · 证据式输出
+- [topicblast](https://github.com/xuange-hu/topicblast) — MQTT topic ACL blast-radius verifier — 零依赖 · 证据式输出
+- [trailseal](https://github.com/xuange-hu/trailseal) — agent tool-trace tamper seal and integrity proof — 零依赖 · 证据式输出
+- [ttlbreach](https://github.com/xuange-hu/ttlbreach) — data retention TTL policy breach verifier — 零依赖 · 证据式输出
+- [ttllens](https://github.com/xuange-hu/ttllens) — data lifetime and retention policy verifier — 零依赖 · 证据式输出
+- [typesmuggle](https://github.com/xuange-hu/typesmuggle) — tool-result type confusion into file objects (CVE-2026-149781) — 零依赖 · 证据式输出
+- [udsoracle](https://github.com/xuange-hu/udsoracle) — Infer ECU UDS session state machine from ISO-TP/UDS message traces — 零依赖 · 证据式输出
+- [updateproof](https://github.com/xuange-hu/updateproof) — agent-kit update provenance verifier — 零依赖 · 证据式输出
+- [upgradelens](https://github.com/xuange-hu/upgradelens) — dependency upgrade risk decomposition — 零依赖 · 证据式输出
+- [versionback](https://github.com/xuange-hu/versionback) — update version-regression detector — 零依赖 · 证据式输出
+- [vibe-receipt](https://github.com/xuange-hu/vibe-receipt) — A receipt for what your AI coding agent actually did — local-first, zero-dependency evidence checker for Claude Code and Codex sessions
+- [wasmseal](https://github.com/xuange-hu/wasmseal) — WebAssembly capability seal: import/export surface and privilege audit — 零依赖 · 证据式输出
+- [wormsign](https://github.com/xuange-hu/wormsign) — agent-config worm signature detector — 零依赖 · 证据式输出
+
+</details>
+
+<sub>最后更新：2026-12-25 · 140 个公开仓库（另有 6 个私有）· 76 个新舰队仓全部打上 v1</sub>
