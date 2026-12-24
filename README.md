@@ -159,6 +159,8 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 
 ## 全部项目（按方向展开）
 
+> 140 个工具的在线可搜索索引（含 76 个新仓）：**https://xuange-hu.github.io/security-fleet/** · 数据源 [security-fleet](https://github.com/xuange-hu/security-fleet)
+
 <details>
 <summary><b>AI agent / MCP 安全（5）</b></summary>
 
