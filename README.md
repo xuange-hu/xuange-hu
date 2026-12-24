@@ -76,6 +76,8 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
 > [![agent-gate 一图看懂：攻击链 / 三道防线 / 对照实验 / 3 步复现](demos/agent-gate/tour.svg)](demos/agent-gate/GALLERY.md)
 >
 > **English first screen (30 seconds):** [![agent-gate 30-Second Tour: attack chain / three defenses / controlled experiment / 3-step reproduction](demos/agent-gate/tour-en.svg)](demos/agent-gate/docs/ONE-MINUTE-TOUR.md)
+>
+> **30 秒看完 → 3 步自证（English CTA）**：[Open the English Quick Proof card →](demos/agent-gate/docs/QUICK-PROOF.html) — 一句话主张 + 3 步复现 + 逐字真实输出 + 可点回原文行的证据表。
 
 > **agent-gate 三图导航**（每张图可点，进入索引页对应段落）：[① 攻击链](demos/agent-gate/GALLERY.md#chain) · [② 三道防线](demos/agent-gate/GALLERY.md#defense) · [③ 对照实验](demos/agent-gate/GALLERY.md#experiment) · [3 步复现](demos/agent-gate/GALLERY.md#reproduce) · [完整索引 GALLERY.md](demos/agent-gate/GALLERY.md) · **[English 60-second tour](demos/agent-gate/docs/ONE-MINUTE-TOUR.md)**
 

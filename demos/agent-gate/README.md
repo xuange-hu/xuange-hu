@@ -15,6 +15,8 @@
 
 [![agent-gate 30-Second Tour: attack chain / three defenses / controlled experiment / 3-step reproduction](tour-en.svg)](docs/ONE-MINUTE-TOUR.md)
 
+> **30 秒看完 → 3 步自证（English CTA）**：[Open the English Quick Proof card →](docs/QUICK-PROOF.html) — 一句话价值主张 + 3 条可复制命令 + 逐字取自 `sample-report.txt` 与 `PIN-LOCK-EXPERIMENT.md` 的真实输出 + 可点回原文行的 `file:line` 证据表，零外部资源、单文件直接打开。
+
 > **三图导航**（每张图都可点，进入索引页对应段落）：[① 攻击链](GALLERY.md#chain) · [② 三道防线](GALLERY.md#defense) · [③ 对照实验](GALLERY.md#experiment) · [3 步复现](GALLERY.md#reproduce) · [完整索引 GALLERY.md](GALLERY.md) · **[English 60-second tour](docs/ONE-MINUTE-TOUR.md)**
 
 **一张图看懂攻击链**：从 `AGENTS.md` 的远程管道执行，到提示注入、MCP 配置投毒、能力锁文件放行进程执行、`tools.js` 动态求值，最后 `pull_request_target` 带着特权令牌合并 PR head——六段每段都带规则 ID 与夹具行号，可逐条复核。
