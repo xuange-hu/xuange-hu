@@ -161,7 +161,7 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 
 ## 全部项目（按方向展开）
 
-> 140 个安全工具的在线可搜索索引（含 76 个新仓）：**https://xuange-hu.github.io/security-fleet/** · 数据源 [security-fleet](https://github.com/xuange-hu/security-fleet) · 真实样本验证记录与误报修复：[REAL-WORLD.md](https://github.com/xuange-hu/security-fleet/blob/main/REAL-WORLD.md) · 精选清单：[awesome-zero-dep-security](https://github.com/xuange-hu/awesome-zero-dep-security)
+> 143 个安全工具的在线可搜索索引（含 79 个新仓）：**https://xuange-hu.github.io/security-fleet/** · 数据源 [security-fleet](https://github.com/xuange-hu/security-fleet) · 真实样本验证记录与误报修复：[REAL-WORLD.md](https://github.com/xuange-hu/security-fleet/blob/main/REAL-WORLD.md) · 精选清单：[awesome-zero-dep-security](https://github.com/xuange-hu/awesome-zero-dep-security)
 
 <details>
 <summary><b>AI agent / MCP 安全（5）</b></summary>
@@ -349,4 +349,4 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 
 </details>
 
-<sub>最后更新：2026-12-25（Round 4：23 个工具真实样本验证 / 全库 174 个 workflow 100% 钉 commit SHA / 142 公开仓 description·topics·homepage 100% 补齐） · 142 个公开仓库（另有 6 个私有）· 76 个新舰队仓全部打上 v1</sub>
+<sub>最后更新：2026-12-26（Round 5：3 个新仓接入舰队 CI + prompt-audit 密钥泄露修复 / repro-pocket 版本修复 / 全库 177 个 workflow 0 未钉 SHA / 141 个安全工具仓全部带 v1 Release） · 145 个公开仓库（另有 6 个私有）· 79 个新舰队仓全部打上 v1</sub>
