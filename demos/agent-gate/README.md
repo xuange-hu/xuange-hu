@@ -7,15 +7,38 @@
 当别人的工具在 agent 运行时拦一次调用，这里在代码合并之前给出确定性证据：
 同一行被两个独立引擎同时命中时，报告会标出互证——这是信任来自可复核，而不是来自模型判断。
 
+> **30-second English proof — no image, no click**
+>
+> 1. **Pain:** an unpinned `uvx`/`npx` MCP server let a malicious release reach a 6,400-star project in 11 minutes, with valid provenance.
+> 2. **Fix:** `agent-gate` catches that line — plus skills, workflows, capability lockfiles and tool code — **in CI before merge**, with rule IDs and `file:line` evidence you can verify yourself, not trust.
+> 3. **Proof:** 3 commands below, zero dependencies, verbatim real output; adding `==0.18.0` flips `PIN001` from `exit=1` to `exit=0`.
+>
+> ```bash
+> # 1. Clone this demo (no Python packages, no upstream engines)
+> git clone -q https://github.com/xuange-hu/xuange-hu.git profile
+> cd profile/demos/agent-gate
+> # 2. Check the unpinned config with the zero-dependency pincheck
+> python agent_gate.py experiment/unpinned --pin-html u.html --fail-on high >/dev/null; echo "unpinned_exit=$?"
+> # 3. Change one line (==0.18.0) and run the same check on the pinned config
+> python agent_gate.py experiment/pinned --pin-html p.html --fail-on high >/dev/null; echo "pinned_exit=$?"
+> ```
+>
+> ```text
+> unpinned_exit=1
+> pinned_exit=0
+> experiment/unpinned/.mcp.json:5:      "args": ["zotero-mcp-server", "serve"]
+> experiment/pinned/.mcp.json:5:      "args": ["zotero-mcp-server==0.18.0", "serve"]
+> ```
+
 **一图看懂（30 秒）**：攻击链六段 → 三道防线 → 锁版本对照实验 → 3 步复现，每条结论带规则 ID 与 `file:line`，点图进入下方索引页：
 
 [![agent-gate 一图看懂：攻击链 / 三道防线 / 对照实验 / 3 步复现](tour.svg)](GALLERY.md)
 
-**English first screen (30 seconds)** — same evidence, no language wall; click through to the [English 60-second tour](docs/ONE-MINUTE-TOUR.md):
+**English first screen (30 seconds)** — same evidence as a picture; click through to the [English 60-second tour](docs/ONE-MINUTE-TOUR.md):
 
 [![agent-gate 30-Second Tour: attack chain / three defenses / controlled experiment / 3-step reproduction](tour-en.svg)](docs/ONE-MINUTE-TOUR.md)
 
-> **30 秒看完 → 3 步自证（English CTA）**：[Open the English Quick Proof card →](docs/QUICK-PROOF.html) — 一句话价值主张 + 3 条可复制命令 + 逐字取自 `sample-report.txt` 与 `PIN-LOCK-EXPERIMENT.md` 的真实输出 + 可点回原文行的 `file:line` 证据表，零外部资源、单文件直接打开。
+> **30 秒看完 → 3 步自证（English CTA）**：[Open the English Quick Proof card →](docs/QUICK-PROOF.html) — 一句话价值主张 + 3 条可复制命令 + 逐字取自 `sample-report.txt` 与 `PIN-LOCK-EXPERIMENT.md` 的真实输出 + 可点回原文行的 `file:line` 证据表，零外部资源、单文件直接打开。**注意：GitHub 会把 `.html` 显示成源码；点 Raw 下载后本地打开即见渲染版。**
 
 > **三图导航**（每张图都可点，进入索引页对应段落）：[① 攻击链](GALLERY.md#chain) · [② 三道防线](GALLERY.md#defense) · [③ 对照实验](GALLERY.md#experiment) · [3 步复现](GALLERY.md#reproduce) · [完整索引 GALLERY.md](GALLERY.md) · **[English 60-second tour](docs/ONE-MINUTE-TOUR.md)**
 

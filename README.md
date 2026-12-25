@@ -71,13 +71,36 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
 ```
 [仓库](https://github.com/xuange-hu/seclint) · [v0.13.1](https://github.com/xuange-hu/seclint)
 
+> **30-second English proof — no image, no click**
+>
+> 1. **Pain:** an unpinned `uvx`/`npx` MCP server let a malicious release reach a 6,400-star project in 11 minutes, with valid provenance.
+> 2. **Fix:** `agent-gate` catches that line — plus skills, workflows, capability lockfiles and tool code — **in CI before merge**, with rule IDs and `file:line` evidence you can verify yourself, not trust.
+> 3. **Proof:** 3 commands below, zero dependencies, verbatim real output; adding `==0.18.0` flips `PIN001` from `exit=1` to `exit=0`.
+>
+> ```bash
+> # 1. Clone this demo (no Python packages, no upstream engines)
+> git clone -q https://github.com/xuange-hu/xuange-hu.git profile
+> cd profile/demos/agent-gate
+> # 2. Check the unpinned config with the zero-dependency pincheck
+> python agent_gate.py experiment/unpinned --pin-html u.html --fail-on high >/dev/null; echo "unpinned_exit=$?"
+> # 3. Change one line (==0.18.0) and run the same check on the pinned config
+> python agent_gate.py experiment/pinned --pin-html p.html --fail-on high >/dev/null; echo "pinned_exit=$?"
+> ```
+>
+> ```text
+> unpinned_exit=1
+> pinned_exit=0
+> experiment/unpinned/.mcp.json:5:      "args": ["zotero-mcp-server", "serve"]
+> experiment/pinned/.mcp.json:5:      "args": ["zotero-mcp-server==0.18.0", "serve"]
+> ```
+
 > **agent-gate 一图看懂（30 秒）**：攻击链六段 → 三道防线 → 锁版本对照实验 → 3 步复现，一图读完整条攻防叙事。点图进入索引页逐张大图复核：
 >
 > [![agent-gate 一图看懂：攻击链 / 三道防线 / 对照实验 / 3 步复现](demos/agent-gate/tour.svg)](demos/agent-gate/GALLERY.md)
 >
 > **English first screen (30 seconds):** [![agent-gate 30-Second Tour: attack chain / three defenses / controlled experiment / 3-step reproduction](demos/agent-gate/tour-en.svg)](demos/agent-gate/docs/ONE-MINUTE-TOUR.md)
 >
-> **30 秒看完 → 3 步自证（English CTA）**：[Open the English Quick Proof card →](demos/agent-gate/docs/QUICK-PROOF.html) — 一句话主张 + 3 步复现 + 逐字真实输出 + 可点回原文行的证据表。
+> **30 秒看完 → 3 步自证（English CTA）**：[Open the English Quick Proof card →](demos/agent-gate/docs/QUICK-PROOF.html) — 一句话主张 + 3 步复现 + 逐字真实输出 + 可点回原文行的证据表。**注意：GitHub 会把 `.html` 显示成源码；点 Raw 下载后本地打开即见渲染版。**
 
 > **agent-gate 三图导航**（每张图可点，进入索引页对应段落）：[① 攻击链](demos/agent-gate/GALLERY.md#chain) · [② 三道防线](demos/agent-gate/GALLERY.md#defense) · [③ 对照实验](demos/agent-gate/GALLERY.md#experiment) · [3 步复现](demos/agent-gate/GALLERY.md#reproduce) · [完整索引 GALLERY.md](demos/agent-gate/GALLERY.md) · **[English 60-second tour](demos/agent-gate/docs/ONE-MINUTE-TOUR.md)**
 

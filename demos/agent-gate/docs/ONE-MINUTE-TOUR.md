@@ -4,7 +4,7 @@
 
 **Why now:** Verno Index tracks 568 public-PoC critical/high vulnerabilities in AI agents and MCP servers (updated 2026-12-21); vibevulns lists 550 advisories across 125 AI tools with 36 added in one week, including `lighter-points-mcp` 1.0.0–1.0.1 (MAL-2026-22079), a PyPI package posing as a read-only MCP server while dropping a Windows DLL. Runtime firewalls see a call *after* the agent starts. A CI gate sees the config line *before* it ships.
 
-**30-second overview → 3-step proof:** open the [single-page English Quick Proof card](QUICK-PROOF.html) — the same claim, commands and verbatim real outputs with clickable `file:line` links, in one self-contained HTML file.
+**30-second overview → 3-step proof:** open the [single-page English Quick Proof card](QUICK-PROOF.html) — the same claim, commands and verbatim real outputs with clickable `file:line` links, in one self-contained HTML file. On GitHub, `.html` is displayed as source: click **Raw → download** and open it locally to see the rendered card (zero external resources).
 
 ## The pictures (30 seconds)
 
