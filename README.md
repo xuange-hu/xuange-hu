@@ -349,4 +349,4 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 
 </details>
 
-<sub>最后更新：2026-12-25（P3：18 个工具真实样本验证 / skillvet 官方 skills 误报 593→119、agent-scan 7→3 / 新增 awesome 清单） · 142 个公开仓库（另有 6 个私有）· 76 个新舰队仓全部打上 v1</sub>
+<sub>最后更新：2026-12-25（Round 4：23 个工具真实样本验证 / 全库 174 个 workflow 100% 钉 commit SHA / 142 公开仓 description·topics·homepage 100% 补齐） · 142 个公开仓库（另有 6 个私有）· 76 个新舰队仓全部打上 v1</sub>
