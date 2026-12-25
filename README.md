@@ -349,4 +349,4 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 
 </details>
 
-<sub>最后更新：2026-12-26（Round 5：3 个新仓接入舰队 CI + prompt-audit 密钥泄露修复 / repro-pocket 版本修复 / 全库 177 个 workflow 0 未钉 SHA / 141 个安全工具仓全部带 v1 Release） · 145 个公开仓库（另有 6 个私有）· 79 个新舰队仓全部打上 v1</sub>
+<sub>最后更新：2026-12-26（Round 7：87 个 Python CLI 修复静默通过/错误退出码 2；prompt-audit 密钥回显修复；repro-pocket 版本修复；143 工具索引 · 141 个安全工具仓带 v1 Release） · 145 个公开仓库（另有 6 个私有）· 79 个新舰队仓全部打上 v1</sub>
