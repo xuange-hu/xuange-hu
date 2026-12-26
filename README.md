@@ -372,4 +372,4 @@ python -m layerlint scan layerlint-demo --fail-on high # CI 闸门：命中 exit
 
 </details>
 
-<sub>最后更新：2026-12-26（Round 8：再修 9 个旧 CLI 的缺失输入/退出码 2；累计 96 个 Python CLI 错误退出契约；17 仓 27 份 README 测试数/徽章按实跑同步；vibe-debt 补 docs/comparison.md、devdeck 修 README 代码块；143 工具索引 · 141 个安全工具仓带 v1 Release） · 145 个公开仓库（另有 6 个私有）· 79 个新舰队仓全部打上 v1</sub>
+<sub>最后更新：2026-12-26（Round 8：再修 9 个旧 CLI 的缺失输入/退出码 2；累计 96 个 Python CLI 错误退出契约；17 仓 27 份 README 测试数/徽章按实跑同步；vibe-debt 补 docs/comparison.md、devdeck 修 README 代码块；143 工具索引 · 142 个仓库带 Release（105 个带 v1） · 全账号 151 仓回归审查：envlint/composelint 闭环 roadmap issue、依赖升级清零 npm audit、全仓 CI 固定 SHA） · 145 个公开仓库（另有 6 个私有）· 79 个新舰队仓全部打上 v1</sub>
