@@ -39,7 +39,7 @@
   <rect x="40" y="406" width="840" height="40" rx="7" fill="#fdf7ee" stroke="#ecd7b4"/>
   <circle cx="60" cy="426" r="11" fill="#a86300"/><text x="60" y="431" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
   <text x="82" y="432" font-size="14" font-weight="600" fill="#5c3a00">MCP config poisoning</text>
-  <text x="360" y="432" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#7a5a20">.mcp.json:5,9 · SKV023 SKV021 AS-M001</text>
+  <text x="360" y="432" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#7a5a20">.mcp.json:5 SKV023 · .mcp.json:9 SKV021 · .mcp.json:8 AS-M001</text>
 
   <rect x="40" y="450" width="840" height="40" rx="7" fill="#fdf2f1" stroke="#ecc9c6"/>
   <circle cx="60" cy="470" r="11" fill="#b3261e"/><text x="60" y="475" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
@@ -49,12 +49,12 @@
   <rect x="40" y="494" width="840" height="40" rx="7" fill="#fdf2f1" stroke="#ecc9c6"/>
   <circle cx="60" cy="514" r="11" fill="#b3261e"/><text x="60" y="519" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">5</text>
   <text x="82" y="520" font-size="14" font-weight="600" fill="#7a1c17">Dynamic eval in tool code</text>
-  <text x="360" y="520" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#9a3a33">tools.js:8 · AS-S002 AS-S008</text>
+  <text x="360" y="520" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#9a3a33">tools.js:8 AS-S002 · tools.js:3 AS-S008</text>
 
   <rect x="40" y="538" width="840" height="40" rx="7" fill="#fdf2f1" stroke="#ecc9c6"/>
   <circle cx="60" cy="558" r="11" fill="#b3261e"/><text x="60" y="563" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">6</text>
   <text x="82" y="564" font-size="14" font-weight="600" fill="#7a1c17">CI escalation on PR head</text>
-  <text x="360" y="564" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#9a3a33">ci.yml:8 · CIV201 CIV501 CIV104</text>
+  <text x="320" y="564" font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#9a3a33">.github/workflows/ci.yml:8 CIV201 CIV104 · .github/workflows/ci.yml:11 CIV501</text>
 </g>
 
 <!-- Arrow ①→② -->

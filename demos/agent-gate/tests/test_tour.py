@@ -13,14 +13,18 @@ GALLERY = ROOT / "GALLERY.md"
 DEMO_README = ROOT / "README.md"
 HOME_README = PROFILE / "README.md"
 
-# 六段攻击链每段至少一条真实规则 ID + 定位；必须能在总览图逐字出现
+# 六段攻击链共 14 条真实结论：每条规则 ID 必须与真实报告的精确位置同行出现
 CHAIN = {
     "AGENTS.md:5": ("SKV005", "AS-P008", "SKV002"),
     "AGENTS.md:9": ("SKV009", "AS-P001"),
-    ".mcp.json:5,9": ("SKV023", "SKV021", "AS-M001"),
+    ".mcp.json:5": ("SKV023",),
+    ".mcp.json:9": ("SKV021",),
+    ".mcp.json:8": ("AS-M001",),
     "mcplock.json#tools/run_command": ("MCP-CAP-PROCESS-EXEC",),
-    "tools.js:8": ("AS-S002", "AS-S008"),
-    "ci.yml:8": ("CIV201", "CIV501", "CIV104"),
+    "tools.js:8": ("AS-S002",),
+    "tools.js:3": ("AS-S008",),
+    ".github/workflows/ci.yml:8": ("CIV201", "CIV104"),
+    ".github/workflows/ci.yml:11": ("CIV501",),
 }
 PIN_LOC = "fixture/.mcp.json:7"
 

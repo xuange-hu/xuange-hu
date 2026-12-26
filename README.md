@@ -71,6 +71,10 @@ compose 文件现在也是这样（`docklint` + `composelint` + `secretsweep` �
 ```
 [仓库](https://github.com/xuange-hu/seclint) · [v0.13.1](https://github.com/xuange-hu/seclint)
 
+> **30-second pitch (copy-paste)**
+>
+> One unpinned `uvx`/`npx` line in `.mcp.json` let a malicious release reach a 6,400-star MCP project in 11 minutes — with valid provenance. `agent-gate` is a zero-dependency CI gate that catches that exact line (`PIN001`) plus risky skills, workflows, capability lockfiles and tool code, printing rule IDs and `file:line` you can verify yourself. Pin one version (`==0.18.0`) and the same check flips from `exit=1` to `exit=0`.
+
 > **30-second English proof — no image, no click**
 >
 > 1. **Pain:** an unpinned `uvx`/`npx` MCP server let a malicious release reach a 6,400-star project in 11 minutes, with valid provenance.
