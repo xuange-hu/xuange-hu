@@ -86,8 +86,8 @@ python agent_gate.py demo --pin-html pincheck.html --fail-on high; echo "pin_exi
 
 ```text
 agent-gate · fixture
-引擎: skillvet=14 · civet=7 · mcplock=5 · agent-scan=7 · pincheck=1
-合计 34 条 · 最高 critical · 13 条含互证标记
+引擎: skillvet=12 · civet=7 · mcplock=5 · agent-scan=7 · pincheck=1
+合计 32 条 · 最高 critical · 13 条含互证标记
 ----------------------------------------------------------------
 [critical] CIV201                 .github/workflows/ci.yml:8
    证据: - uses: actions/checkout@v4

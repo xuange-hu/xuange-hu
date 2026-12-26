@@ -38,8 +38,8 @@ python -m pytest tests/test_agent_gate.py -q -o addopts= -k pincheck
 
 ```text
 agent-gate · fixture
-引擎: skillvet=14 · civet=7 · mcplock=5 · agent-scan=7 · pincheck=1
-合计 34 条 · 最高 critical · 13 条含互证标记
+引擎: skillvet=12 · civet=7 · mcplock=5 · agent-scan=7 · pincheck=1
+合计 32 条 · 最高 critical · 13 条含互证标记
 ...
 [high    ] PIN001                 .mcp.json:7
    证据: npx -y @modelcontextprotocol/server-filesystem /

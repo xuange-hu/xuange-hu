@@ -42,8 +42,8 @@ def test_reproduce_commands_and_real_outputs_match_cli():
         assert cmd in doc, cmd
     for token in ("exit=1", "unpinned_exit=1", "pinned_exit=0", "PIN001", "==0.18.0"):
         assert token in doc, token
-    assert "引擎: skillvet=14 · civet=7 · mcplock=5 · agent-scan=7 · pincheck=1" in doc
-    assert "合计 34 条 · 最高 critical · 13 条含互证标记" in doc
+    assert "引擎: skillvet=12 · civet=7 · mcplock=5 · agent-scan=7 · pincheck=1" in doc
+    assert "合计 32 条 · 最高 critical · 13 条含互证标记" in doc
     assert (ROOT / "sample-report.txt").exists()
 
 

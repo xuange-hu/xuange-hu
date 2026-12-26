@@ -53,7 +53,7 @@ cd profile/demos/agent-gate && python agent_gate.py demo --html report.html
 
 ```text
 agent-gate · fixture
-引擎: skillvet=14 · civet=7 · mcplock=5 · agent-scan=7
+引擎: skillvet=12 · civet=7 · mcplock=5 · agent-scan=7
 合计 33 条 · 最高 critical · 13 条含互证标记
 ```
 

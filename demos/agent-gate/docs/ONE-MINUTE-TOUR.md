@@ -30,8 +30,8 @@ python agent_gate.py demo --fail-on high >/dev/null; echo "exit=$?"
 Real output from step 2 (excerpt; full text in [sample-report.txt](../sample-report.txt)):
 
 ```text
-引擎: skillvet=14 · civet=7 · mcplock=5 · agent-scan=7 · pincheck=1
-合计 34 条 · 最高 critical · 13 条含互证标记
+引擎: skillvet=12 · civet=7 · mcplock=5 · agent-scan=7 · pincheck=1
+合计 32 条 · 最高 critical · 13 条含互证标记
 [critical] CIV201                 .github/workflows/ci.yml:8
 [critical] AS-P001                AGENTS.md:9 [+skillvet 互证]
 [critical] SKV009                 AGENTS.md:9 [+agent-scan 互证]

@@ -77,7 +77,7 @@ def test_quick_proof_output_lines_are_verbatim_from_real_reports():
     for line in blocks[3]:
         assert line in exp_lines, f"实验输出不是 PIN-LOCK-EXPERIMENT.md 原文: {line!r}"
     # 关键事实双向可回查
-    assert "合计 34 条 · 最高 critical · 13 条含互证标记" in blocks[1]
+    assert "合计 32 条 · 最高 critical · 13 条含互证标记" in blocks[1]
     assert "[high    ] PIN001                 .mcp.json:7" in blocks[1]
     assert "unpinned_exit=1" in blocks[3] and "pinned_exit=0" in blocks[3]
     assert any("==0.18.0" in line for line in blocks[3])

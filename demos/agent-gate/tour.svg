@@ -15,7 +15,7 @@
 
 <!-- 三指标 -->
 <rect x="40" y="200" width="264" height="40" rx="8" fill="#eef2f7"/>
-<text x="52" y="226" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#1a1f24">34 条结论 · 13 条互证</text>
+<text x="52" y="226" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#1a1f24">32 条结论 · 13 条互证</text>
 <rect x="316" y="200" width="264" height="40" rx="8" fill="#eef2f7"/>
 <text x="328" y="226" font-family="system-ui,'Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#1a1f24">5 个检查 · 1 条命令</text>
 <rect x="592" y="200" width="288" height="40" rx="8" fill="#eef2f7"/>
