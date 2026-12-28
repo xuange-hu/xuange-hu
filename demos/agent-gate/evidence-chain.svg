@@ -30,7 +30,7 @@
   <rect width="1280" height="5" fill="url(#accent)"/>
 
   <text class="h1" x="40" y="54">agent-gate · 一条可复核的 AI agent 供应链攻击链</text>
-  <text class="sub" x="40" y="80">四个独立引擎合并审查 · 33 条结论 · 13 条互证 · 每段都带规则 ID 与夹具行号</text>
+  <text class="sub" x="40" y="80">四个独立引擎合并审查 · 32 条结论 · 12 条互证 · 每段都带规则 ID 与夹具行号</text>
   <text class="lead" x="40" y="103">运行时防火墙拦的是「一次调用」；这里在合并之前给出确定性证据 —— 同一行被两个引擎命中即标互证。</text>
 
   <!-- arrows between stages -->
@@ -59,9 +59,12 @@
     <text class="lbl" x="52" y="282">命中规则 / RULES</text>
     <circle cx="56" cy="299" r="3" fill="#ea580c"/><text class="rid" x="64" y="302">SKV005</text>
     <circle cx="146" cy="299" r="3" fill="#7c3aed"/><text class="cap" x="154" y="302">skillvet</text>
+    <rect x="104" y="293" width="74" height="13" rx="4" fill="#ffedd5"/><text class="loc" x="108" y="303">AGENTS.md:5</text>
     <circle cx="56" cy="319" r="3" fill="#ea580c"/><text class="rid" x="64" y="322">AS-P008</text>
     <circle cx="146" cy="319" r="3" fill="#059669"/><text class="cap" x="154" y="322">agent-scan</text>
+    <rect x="104" y="313" width="74" height="13" rx="4" fill="#dcfce7"/><text class="loc" x="108" y="323">AGENTS.md:5</text>
     <circle cx="56" cy="339" r="3" fill="#ca8a04"/><text class="rid" x="64" y="342">SKV002</text>
+    <rect x="104" y="333" width="74" height="13" rx="4" fill="#ffedd5"/><text class="loc" x="108" y="343">AGENTS.md:5</text>
     <rect x="52" y="356" width="70" height="19" rx="9" fill="#fef2f2" stroke="#fecaca"/>
     <text class="proof" x="87" y="369" text-anchor="middle">互证 ×2</text>
     <text class="cap" x="128" y="369">最高 high</text>
@@ -84,8 +87,10 @@
     <text class="lbl" x="254" y="282">命中规则 / RULES</text>
     <circle cx="258" cy="299" r="3" fill="#dc2626"/><text class="rid" x="266" y="302">SKV009</text>
     <circle cx="348" cy="299" r="3" fill="#7c3aed"/><text class="cap" x="356" y="302">skillvet</text>
+    <rect x="306" y="293" width="74" height="13" rx="4" fill="#ffedd5"/><text class="loc" x="310" y="303">AGENTS.md:9</text>
     <circle cx="258" cy="319" r="3" fill="#dc2626"/><text class="rid" x="266" y="322">AS-P001</text>
     <circle cx="348" cy="319" r="3" fill="#059669"/><text class="cap" x="356" y="322">agent-scan</text>
+    <rect x="306" y="313" width="74" height="13" rx="4" fill="#dcfce7"/><text class="loc" x="310" y="323">AGENTS.md:9</text>
     <circle cx="258" cy="339" r="3" fill="#dc2626"/>
     <text class="cap" x="266" y="342">same line → 互证</text>
     <rect x="254" y="356" width="70" height="19" rx="9" fill="#fef2f2" stroke="#fecaca"/>
@@ -102,7 +107,7 @@
     <text class="stage" x="478" y="155">MCP 配置</text>
     <text class="lbl" x="456" y="181">投毒 / SERVER</text>
     <rect x="456" y="189" width="162" height="20" rx="4" fill="#f1f5f9"/>
-    <text class="loc" x="462" y="202">.mcp.json:5,9</text>
+    <text class="loc" x="462" y="202">.mcp.json:5</text>
     <rect x="456" y="214" width="162" height="42" rx="4" fill="#f8fafc"/>
     <text class="code" x="462" y="230">curl …/agent.sh</text>
     <text class="code" x="462" y="244">npx …filesystem /</text>
@@ -110,10 +115,13 @@
     <text class="lbl" x="456" y="282">命中规则 / RULES</text>
     <circle cx="460" cy="299" r="3" fill="#ea580c"/><text class="rid" x="468" y="302">SKV023</text>
     <circle cx="550" cy="299" r="3" fill="#7c3aed"/><text class="cap" x="558" y="302">skillvet</text>
+    <rect x="506" y="293" width="88" height="13" rx="4" fill="#e0e7ff"/><text class="loc" x="510" y="303">.mcp.json:5</text>
     <circle cx="460" cy="319" r="3" fill="#ea580c"/><text class="rid" x="468" y="322">SKV021</text>
     <circle cx="550" cy="319" r="3" fill="#7c3aed"/><text class="cap" x="558" y="322">skillvet</text>
+    <rect x="506" y="313" width="88" height="13" rx="4" fill="#e0e7ff"/><text class="loc" x="510" y="323">.mcp.json:9</text>
     <circle cx="460" cy="339" r="3" fill="#ca8a04"/><text class="rid" x="468" y="342">AS-M001</text>
     <circle cx="550" cy="339" r="3" fill="#059669"/><text class="cap" x="558" y="342">agent-scan</text>
+    <rect x="506" y="333" width="88" height="13" rx="4" fill="#e0e7ff"/><text class="loc" x="510" y="343">.mcp.json:8</text>
     <text class="cap" x="456" y="369">fs:/ + 未钉版本 → high</text>
   </g>
 
@@ -126,15 +134,18 @@
     <text class="stage" x="680" y="155">能力锁文件</text>
     <text class="lbl" x="658" y="181">能力面 / CAPABILITY</text>
     <rect x="658" y="189" width="162" height="20" rx="4" fill="#f1f5f9"/>
-    <text class="loc" x="664" y="202" font-size="8.5">mcplock.json#tools/run_command</text>
+    <text class="loc" x="664" y="202" font-size="7.5">mcplock.json#tools/run_command/command</text>
     <rect x="658" y="214" width="162" height="42" rx="4" fill="#f8fafc"/>
     <text class="code" x="664" y="230">"Execute a shell</text>
     <text class="code" x="664" y="244">command…"</text>
     <line x1="658" y1="266" x2="822" y2="266" stroke="#eef2f7"/>
     <text class="lbl" x="658" y="282">命中规则 / RULES</text>
     <circle cx="662" cy="299" r="3" fill="#dc2626"/><text class="rid" x="670" y="302">MCP-CAP-PROCESS-EXEC</text>
+    <rect x="670" y="293" width="168" height="13" rx="4" fill="none" stroke="#0891b2" stroke-width="1"/><text class="loc" x="674" y="303">mcplock.json#tools/run_command</text>
     <circle cx="662" cy="321" r="3" fill="#ea580c"/><text class="rid" x="670" y="324">MCP-ARG-UNBOUNDED</text>
+    <rect x="670" y="315" width="168" height="13" rx="4" fill="none" stroke="#0891b2" stroke-width="1"/><text class="loc" x="674" y="325">mcplock.json#tools/run_command/command</text>
     <circle cx="662" cy="343" r="3" fill="#ea580c"/><text class="rid" x="670" y="346">MCP-CAP-FILE-WRITE</text>
+    <rect x="670" y="337" width="168" height="13" rx="4" fill="none" stroke="#0891b2" stroke-width="1"/><text class="loc" x="674" y="347">mcplock.json#tools/write_file</text>
     <text class="cap" x="658" y="369">mcplock · 进程执行 + 无约束参数</text>
   </g>
 
@@ -155,8 +166,10 @@
     <text class="lbl" x="860" y="282">命中规则 / RULES</text>
     <circle cx="864" cy="299" r="3" fill="#dc2626"/><text class="rid" x="872" y="302">AS-S002</text>
     <circle cx="954" cy="299" r="3" fill="#059669"/><text class="cap" x="962" y="302">agent-scan</text>
+    <rect x="912" y="293" width="76" height="13" rx="4" fill="#dcfce7"/><text class="loc" x="916" y="303">tools.js:8</text>
     <circle cx="864" cy="319" r="3" fill="#ca8a04"/><text class="rid" x="872" y="322">AS-S008</text>
     <circle cx="954" cy="319" r="3" fill="#059669"/><text class="cap" x="962" y="322">agent-scan</text>
+    <rect x="912" y="313" width="76" height="13" rx="4" fill="#dcfce7"/><text class="loc" x="916" y="323">tools.js:3</text>
     <text class="cap" x="860" y="369">动态求值 + 只读命名实为写</text>
   </g>
 
@@ -177,10 +190,13 @@
     <text class="lbl" x="1062" y="282">命中规则 / RULES</text>
     <circle cx="1066" cy="299" r="3" fill="#dc2626"/><text class="rid" x="1074" y="302">CIV201</text>
     <circle cx="1164" cy="299" r="3" fill="#2563eb"/><text class="cap" x="1172" y="302">civet</text>
+    <rect x="1122" y="293" width="72" height="13" rx="4" fill="#dbeafe"/><text class="loc" x="1126" y="303">ci.yml:8</text>
     <circle cx="1066" cy="319" r="3" fill="#ea580c"/><text class="rid" x="1074" y="322">CIV501</text>
     <circle cx="1164" cy="319" r="3" fill="#2563eb"/><text class="cap" x="1172" y="322">civet</text>
+    <rect x="1122" y="313" width="146" height="13" rx="4" fill="none" stroke="#2563eb" stroke-width="1"/><text class="loc" x="1126" y="323">.github/workflows/ci.yml:11</text>
     <circle cx="1066" cy="339" r="3" fill="#ca8a04"/><text class="rid" x="1074" y="342">CIV104</text>
     <circle cx="1164" cy="339" r="3" fill="#2563eb"/><text class="cap" x="1172" y="342">civet</text>
+    <rect x="1122" y="333" width="146" height="13" rx="4" fill="none" stroke="#2563eb" stroke-width="1"/><text class="loc" x="1126" y="343">.github/workflows/ci.yml:8</text>
     <text class="cap" x="1062" y="369">PR head + 特权令牌 → pwn request</text>
   </g>
 
