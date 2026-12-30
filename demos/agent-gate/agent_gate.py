@@ -579,7 +579,7 @@ def render_pin_html(target: Path, findings: list[dict[str, Any]]) -> str:
         '<div class="f"><div class="f-head">'
         '<span class="rule">' + _html_escape(f["rule"]) + "</span>"
         '<span class="src">' + _html_escape(f["source"]) + "</span>"
-        '<a class="loc" href="fixture/' + quote(str(f["file"]))
+        '<a class="loc" href="' + quote(str(f["file"]))
         + '#L' + str(int(f.get("line") or 0)) + '">'
         + _html_escape(str(f["file"]) + ":" + str(int(f.get("line") or 0))) + "</a>"
         "</div>"
@@ -593,7 +593,7 @@ def render_pin_html(target: Path, findings: list[dict[str, Any]]) -> str:
     # 出处编号对应 PIN-ATTACK-STORY.md 第 7 节；链接写进生成器，不手改产物。
     top = next((f for f in unpinned if f.get("file")), None)
     pin_anchor = (
-        '<a class="loc" href="fixture/' + quote(str(top["file"]))
+        '<a class="loc" href="' + quote(str(top["file"]))
         + '#L' + str(int(top.get("line") or 0)) + '">'
         + _html_escape(str(top["file"]) + ":" + str(int(top.get("line") or 0))) + "</a>"
     ) if top else '<span class="note">本次扫描无未锁命中</span>'

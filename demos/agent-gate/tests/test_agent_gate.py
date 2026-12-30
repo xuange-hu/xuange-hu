@@ -235,7 +235,7 @@ def test_pin_html_highlights_hit_line_and_links_back():
     # 第 4 行是 'fs' 的 npx 启动；命中行须高亮，且原文逐字出现（JSON 引号已转义）。
     assert '<div class="ln hit"><span class="no">4</span>' in doc
     assert "@scope/server" in doc
-    assert 'href="fixture/.mcp.json#L4"' in doc
+    assert 'href=".mcp.json#L4"' in doc
     assert ".mcp.json:4" in doc
 
 
@@ -309,7 +309,7 @@ def test_pin_html_defense_ladder_has_clickable_sources_and_pin_location():
     ):
         assert 'href="' + url + '"' in doc
     assert 'href="defense-ladder.svg"' in doc
-    assert "PIN001" in doc and "fixture/.mcp.json#L4" in doc  # 本夹具的未锁 npx 在第 4 行
+    assert "PIN001" in doc and ".mcp.json#L4" in doc  # 本夹具的未锁 npx 在第 4 行
     assert "provenance 是身份证，不是体检报告" in doc
 
 
